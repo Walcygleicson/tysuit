@@ -1,10 +1,11 @@
 import type { ArrayLength } from "../array";
 
 /**
- * Valida se um array é uma tupla (considera apenas tuplas de comprimento fixo definido) e retorna um boolean.
+ * Validates whether an array is a tuple (only considers tuples with a fixed defined length) 
+ * and returns a boolean.
  * 
  * ---
- * @template T O array/tupla para validação.
+ * @template T The array/tuple to validate.
  * @category Array
  * 
  * @example
@@ -12,7 +13,7 @@ import type { ArrayLength } from "../array";
  * 
  * type A = IsTuple<[string, number]> // true
  * type B = IsTuple<(string | number)[]> // false
- * type C = IsTuple<[string, ...number[]]> // false (comprimento variável)
+ * type C = IsTuple<[string, ...number[]]> // false (variable length)
  * type D = IsTuple<[string, number?]> // true
  */
 export type IsTuple<T extends readonly unknown[]> = number extends ArrayLength<T> ? false : true;
