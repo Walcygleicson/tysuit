@@ -1,1 +1,2 @@
-# Tipos de guarda para validação. Retornam sempre um booleano literal (`true` ou `false`).
+# 🛡️ Guard
+## Utilitários `type-guard` que validam qualquer tipo e retornam um literal booleano (**true** ou **false**)
