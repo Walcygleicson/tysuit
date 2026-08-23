@@ -1,3 +1,5 @@
+import type { TupleLike } from "./tuple-like"
+
 /**
  * Extracts the first element of a **`tuple`**. 
  * Returns **`unknown`** if the tuple is empty.
@@ -14,6 +16,6 @@
  * type D = Head<[...unknown[]]> // unknown
  */
 
-export type Head<T extends readonly any[]> = T extends readonly [(infer H)?, ...any[]]
+export type Head<T extends TupleLike> = T extends readonly [(infer H)?, ...any[]]
   ? H
   : unknown
