@@ -10,7 +10,7 @@ import type { UnionToIntersection } from "../transform";
  * 
  * ---
  * @template U União de tipos.
- * 
+ * @category *`(union)`*
  * @example
  * // ✅
  * type A = Last<{a: string} | {b: number}> // {b: number}

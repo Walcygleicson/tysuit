@@ -1,8 +1,0 @@
-export type * from "./TypedArray"
-export type * from "./Primitive"
-export type * from "./Falsy"
-export type * from "./Truthy"
-export type * from "./JSONValue"
-export type * from "./TypeofValue"
-export type * from "./Nil"
-export type * from "./Last"

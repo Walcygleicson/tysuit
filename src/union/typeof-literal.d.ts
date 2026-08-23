@@ -1,8 +1,11 @@
 
 /**
  * Union of string literals returned by the `typeof` operator.
+ * 
+ * ---
+ * @category *`(union)`*
  */
-export type TypeofValue =
+export type TypeofLiteral =
   | 'string'
   | 'number'
   | 'bigint'
