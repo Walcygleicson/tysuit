@@ -1,0 +1,1 @@
+export type {NumericString} from "./numeric-string"
