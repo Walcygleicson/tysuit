@@ -1,2 +1,2 @@
-export type { Split } from "./split";
-export type { NumericString } from "./numeric-string";
+export type { Split } from './split';
+export type { StringToNumber } from './string-to-number';
