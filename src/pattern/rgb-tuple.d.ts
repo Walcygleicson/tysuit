@@ -8,7 +8,7 @@ type G = Byte & {}
 type B = Byte & {}
 
 /**
- * Representa uma cor `RGB` em uma tupla de 3 posições fixas `[R, G, B]`. Cada canal de cor aceita receber um valor numérico de 0 a 255.
+ * Represents an `RGB` color as a tuple of 3 fixed positions `[R, G, B]`. Each color channel accepts a numeric value from 0 to 255.
  * 
  * ---
  * @category *`pattern > array`*
@@ -16,10 +16,11 @@ type B = Byte & {}
  * @example
  * import type { RGBTuple } from "tybox";
  * 
- * const a: RGBTuple = [218, 165, 32] // ✅ Amarelo mostarda.
+ * const a: RGBTuple = [218, 165, 32] // ✅ Mustard yellow.
  * 
- * const b: RGBTuple = [0, 234, 299] //❌ O tipo '299' não pode ser atribuído ao tipo 'B'. ts(2322)
+ * const b: RGBTuple = [0, 234, 299] // ❌ Type '299' cannot be assigned to type 'B'. ts(2322)
  * 
- * const c: RGBTuple = [255, 255, 0, 22] //❌ ...A origem tem 4 elementos, mas o destino permite somente 3. ts(2322)
+ * const c: RGBTuple = [255, 255, 0, 22] // ❌ ...Source has 4 elements, but target allows only 3. ts(2322)
  */
+
 export type RGBTuple = readonly [R, G, B]
