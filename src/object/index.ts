@@ -6,6 +6,8 @@ export type * from "./OmitPartial"
 export type * from "./OmitRequired"
 export type * from "./OmitReadonly"
 export type * from "./IsRequiredKey"
-export type * from "./IsEqual"
+//export type * from "./IsEqual"
 export type * from "./Dependent"
 export type * from "./Mutable"
+
+export type { ValueOf } from "./value-of";
