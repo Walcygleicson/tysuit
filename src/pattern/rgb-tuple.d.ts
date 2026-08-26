@@ -1,11 +1,4 @@
-import type { Byte } from "../union";
-
-/** @private red. */
-type R = Byte & {}
-/** @private green. */
-type G = Byte & {}
-/** @private blue. */
-type B = Byte & {}
+import type { R, G, B } from "../__internal__";
 
 /**
  * Represents an `RGB` color as a tuple of 3 fixed positions `[R, G, B]`. Each color channel accepts a numeric value from 0 to 255.
