@@ -1,7 +1,7 @@
 import type { R, G, B, A } from "../__internal__"
 
 /**
- * Represents an `RGB` color as a tuple of 4 fixed positions `[R, G, B, A]`. Unlike the **`RGBTuple`** type, this one includes the alpha channel `A` which defines opacity. Each color channel accepts an integer value between `0` and `255`, while the alpha channel accepts a float multiple of `0.1` between `0` and `1`.
+ * Represents an `RGBA` color as a tuple of 4 fixed positions `[R, G, B, A]`. Unlike the **`RGBTuple`** type, this one includes the alpha channel `A` which defines opacity. Each color channel accepts an integer value between `0` and `255`, while the alpha channel accepts a float multiple of `0.1` between `0` and `1`.
  * 
  * ---
  * @category *`pattern > array`*
