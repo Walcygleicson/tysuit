@@ -1,3 +1,3 @@
 export type { Split } from './split';
-export type { SplitAtHead } from "./split-at-head";
+export type { SplitFirst } from "./split-first";
 export type { StringToNumber } from './string-to-number';

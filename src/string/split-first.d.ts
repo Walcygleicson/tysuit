@@ -1,0 +1,14 @@
+/**
+ * Separates the first character of a string from the rest and returns the resulting pair in a tuple `[First, Rest]`.
+ *
+ * ---
+ * @template S The string to split.
+ * @category *`string`*
+ *
+ * @example
+ *
+ * import type { SplitFirst } from "tybox"
+ *
+ * type A = SplitFirst<"Hello"> // ["H", "ello"]
+ */
+export type SplitFirst<S extends string> = S extends `${infer First}${infer Rest}` ? [First, Rest] : ['', ''];
