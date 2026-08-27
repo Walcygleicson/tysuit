@@ -10,5 +10,9 @@
  * import type { SplitFirst } from "tybox"
  *
  * type A = SplitFirst<"Hello"> // ["H", "ello"]
+ * type B = SplitFirst<string> // [string, string]
  */
-export type SplitFirst<S extends string> = S extends `${infer First}${infer Rest}` ? [First, Rest] : ['', ''];
+export type SplitFirst<S extends string> =
+    S extends `${infer First}${infer Rest}`
+    ? [First, Rest]
+        : S extends ""? ["", ""] : [string, string]
