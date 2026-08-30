@@ -1,5 +1,6 @@
-export type { IsEqual } from "./is-equal"
-export type { Includes } from "./includes"
-export type { IsTuple } from "./is-tuple"
-export type { IsNegative } from "./is-negative"
-export type { IsNever } from "./is-never";
+export type { IsEqual } from './is-equal';
+export type { Includes } from './includes';
+export type { IsTuple } from './is-tuple';
+export type { IsNegative } from './is-negative';
+export type { IsUppercase } from './is-uppercase';
+export type { IsOptionalKey } from "./is-optional-key";
