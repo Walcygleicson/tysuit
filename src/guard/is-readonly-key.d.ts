@@ -23,8 +23,8 @@ type _ReadonlyKey<T, K extends keyof T> = IsEqual< { [P in K]: T[P] }, { -readon
  * type C = IsReadonlyKey<T, "b" | "c"> // true (all readonly)
  * type D = IsReadonlyKey<T, "a" | "b"> // false (not all readonly)
  */
-export type IsReadonlyKey<T, K extends keyof T> = (
-    K extends any ? (_ReadonlyKey<T, K> extends false ? K : never) : never
-) extends never
-  ? true
-  : false;
+export type IsReadonlyKey<T, K extends keyof T> = IsEqual<K, any> extends true
+  ? false
+  : (K extends any ? (_ReadonlyKey<T, K> extends false ? K : never) : never) extends never
+    ? true
+    : false;
