@@ -1,5 +1,4 @@
-export type { Head } from "./head"
-export type { TupleLike } from "./tuple-like"
-export type { Tail } from "./tail"
+export type { ArrayHead } from "./array-head"
+export type { ArrayTail } from "./array-tail"
 export type { ArrayLength } from "./array-length"
 export type { BuildTuple } from "./build-tuple"
