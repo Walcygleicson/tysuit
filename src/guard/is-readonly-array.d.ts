@@ -1,4 +1,4 @@
-import { Includes } from "./includes";
+import type { IsAny } from "./is-any";
 import type { IsEqual } from "./is-equal";
 
 /**
@@ -15,6 +15,6 @@ import type { IsEqual } from "./is-equal";
  * type B = IsReadonlyArray<readonly ["foo", "bar"]> // true
  * type C = IsReadonlyArray<readonly any[]> // true
  */
-export type IsReadonlyArray<T extends readonly unknown[]> = Includes<[any, never], T> extends true
+export type IsReadonlyArray<T extends readonly unknown[]> = IsAny<T> extends true
     ? false // Fallback para any e never.
     : IsEqual<T, { -readonly [K in keyof T]: T[K] }> extends true ? false : true;

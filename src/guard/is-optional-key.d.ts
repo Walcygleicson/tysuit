@@ -1,5 +1,4 @@
-import type { Includes } from "./includes";
-
+import type { IfAnyOrNever } from "../logic";
 
 /**
  * Tests whether a key of **`T`** is optional and returns a boolean literal. For a union of keys it returns true only when all keys are optional, otherwise it returns false.
@@ -18,4 +17,4 @@ import type { Includes } from "./includes";
  * type B = IsOptionalKey<T, "b"> // false
  * type C = IsOptionalKey<T, "a" | "b"> // false
  */
-export type IsOptionalKey<T, K extends keyof T> = Includes<[never, any], K> extends true? false : {} extends Pick<T, K> ? true : false
+export type IsOptionalKey<T, K extends keyof T> = IfAnyOrNever<K, false, {} extends Pick<T, K> ? true : false>

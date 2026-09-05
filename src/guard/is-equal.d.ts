@@ -1,14 +1,13 @@
-
 /**
- * Checks whether type **`X`** is strictly equal to **`Y`** and returns a boolean.
+ * Checks whether type **`X`** is strictly equal to **`Y`** and returns a literal boolean.
  * 
  * ---
  * @template X The first type for comparison.
  * @template Y The second type for comparison.
- * @category **`guard`**
+ * @category *`guard`*
  * 
  * @example
- * import type { IsEqual } from "tybox"
+ * import type { IsEqual } from "tynest"
  * 
  * type A = IsEqual<string, string> // true
  * type B = IsEqual<{ a: string }, { a: string }> // true

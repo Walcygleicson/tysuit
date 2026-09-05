@@ -1,5 +1,4 @@
 # 🛡️ Guard
-## Utilitários `type-guard` que validam qualquer tipo e retornam um literal booleano (**true** ou **false**)
 ```ts
 import type {Includes, IsOptionalKey} from "tynest"
 
@@ -13,3 +12,4 @@ type Obj = {name: string, email?: string}
 type C = IsOptionalKey<Obj, "email"> // true
 type D = IsOptionalKey<Obj, "name"> // false
 ```
+## Utilitários `type-guard` que validam qualquer tipo e retornam um literal booleano (**true** ou **false**)

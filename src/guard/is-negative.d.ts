@@ -1,12 +1,14 @@
+import type { IsNever } from "./is-never";
+
 /**
  * Validates whether a number or bigint is negative and returns a boolean literal.
  *
  * ---
  * @template T The number to validate.
- * @category *`(guard, number)`*
+ * @category *`guard > number`*
  *
  * @example
- * import type { IsNegative } from "tybox"
+ * import type { IsNegative } from "tynest"
  *
  * type A = IsNegative<-5> // true
  * type B = IsNegative<-1.5> // true
@@ -16,6 +18,6 @@
  * type D = IsNegative<-100n> // true
  * type E = IsNegative<100n> // false
  */
-export type IsNegative<N extends number | bigint> = `${N}` extends `-${string}`
+export type IsNegative<N extends number | bigint> = IsNever<N> extends true? false : `${N}` extends `-${string}`
   ? true
   : false;

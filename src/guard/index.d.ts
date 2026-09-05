@@ -6,3 +6,5 @@ export type { IsUppercase } from './is-uppercase';
 export type { IsOptionalKey } from "./is-optional-key";
 export type { IsReadonlyKey } from "./is-readonly-key";
 export type { IsReadonlyArray } from "./is-readonly-array";
+export type { IsAny } from "./is-any";
+export type { IsNever } from "./is-never";

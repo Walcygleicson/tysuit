@@ -1,3 +1,4 @@
+import type { IsAny } from "./is-any";
 /**
  * Validates whether a string is entirely written in `Uppercase` and returns a boolean literal.
  *
@@ -13,9 +14,9 @@
  * type C = IsUppercase<"hi"> // false
  * type D = IsUppercase<"123"> // false
  */
-export type IsUppercase<S extends string> =
+export type IsUppercase<S extends string> = 
   Lowercase<S> extends Uppercase<S>
     ? false // Trata strings vazias ou composta somente por caracteres não alfabéticos.
     : S extends Uppercase<S>
-      ? true
-      : false;
+      ? IsAny<S> extends true? false : true // S = any retorna false
+  : false
