@@ -1,1 +1,1 @@
-export type {Absolute} from "./absolute"
+export type { Absolute } from "./absolute"

@@ -1,3 +1,5 @@
+import type { IsAny } from "../guard"
+
 /** @private Retira o sinal negativo de um number. */
 type _AbsNumber<N extends number | bigint> = `${N}` extends `-${infer P extends number}` ? P : N
 /** @private Retita o sinal negativo de um bigint */
@@ -9,10 +11,10 @@ type _AbsBigInt<N extends bigint> = `${N}` extends `-${infer P extends bigint}` 
  * 
  * ---
  * @template N The number to calculate.
- * @category *`(number)`*
+ * @category *`number`*
  * 
  * @example
- * import type { Absolute } from "tybox"
+ * import type { Absolute } from "tynest"
  * 
  * type A = Absolute<-5> // 5
  * type B = Absolute<10> // 10
@@ -25,4 +27,4 @@ type _AbsBigInt<N extends bigint> = `${N}` extends `-${infer P extends bigint}` 
  * type F = Absolute<number> // number
  * type G = Absolute<bigint> // bigint
  */
-export type Absolute<N extends number | bigint> = N extends bigint ? _AbsBigInt<N> : _AbsNumber<N>
+export type Absolute<N extends number | bigint> = IsAny<N> extends true? never : N extends bigint ? _AbsBigInt<N> : _AbsNumber<N>
