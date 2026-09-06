@@ -6,10 +6,10 @@
  * @category *`object > union`*
  * 
  * @example
- * import type { ValueOf } from "tybox";
+ * import type { ValuesOf } from "tynest"
  * 
  * interface T { name: "John", age: 21, gender: "M" }
  * 
- * type A = ValueOf<T> // "John" | 21 | "M"
+ * type A = ValuesOf<T> // "John" | 21 | "M"
  */
-export type ValueOf<T extends object> = T[keyof T]
+export type ValuesOf<T extends object> = T[keyof T]

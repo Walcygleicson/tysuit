@@ -3,15 +3,14 @@
  *
  * ---
  * @template T The type whose *`[x: symbol]`* keys will be omitted. Also supports a union of types.
+ * @category *`object`*
+ * 
  * @example
+ * import type { OmitSymbolKeys } from "tynest"
+ * 
  * const SYM = Symbol()
- * type T = { a: string, b: number, [SYM]: boolean }
- *
- * const example: OmitSymbolKeys<T> = {
- *    a: "foo",
- *    b: 123,
- *    [SYM]: true // ❌ Object literal may only specify known properties, and '[SYM]' does not exist in type 'OmitSymbolKeys<T>'.
- * }
+ * 
+ * type A = OmitSymbolKeys<{ a: string, b: number, [SYM]: boolean }> // {a: string, b: number}
  *
  */
 export type OmitSymbolKeys<T extends object> = T extends any

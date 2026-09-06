@@ -6,9 +6,9 @@
  * * Scientific Notation (0e+1), among others.
  * 
  * ---
- * @category *`(string, number)`*
+ * @category *`string > number`*
  * @example
- * import type { NumericString } from "tybox"
+ * import type { NumericString } from "tynest"
  *
  * const a: NumericString = "50" // ✅ Compiles without errors.
  * const b: NumericString = "50xoxo" // ❌ "Type '50xoxo' cannot be assigned to type 'NumericString'. ts(2322)"
