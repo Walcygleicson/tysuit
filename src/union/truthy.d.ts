@@ -5,10 +5,11 @@ import type { Falsy } from './falsy';
  *
  * ---
  * @template T Base type to be filtered.
- * @category *`(union)`*
+ * @category *`union`*
  * @example
+ * import type { Truthy } from "tynest"
+ * 
  * type Mix = true | 0 | 1 | null | undefined | "hello"
- *
  * type OnlyTruthy = Truthy<Mix> // true | 1 | "hello"
  */
 export type Truthy<T> = Exclude<T, Falsy>;

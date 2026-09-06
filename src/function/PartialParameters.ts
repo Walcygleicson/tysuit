@@ -1,7 +1,7 @@
-import type { AnyFunction } from "./AnyFunction";
+import type { AnyFunction } from './any-function';
 
 /**
- * Creates a **`tuple`** containing the parameters of function **`F`**, 
+ * Creates a **`tuple`** containing the parameters of function **`F`**,
  * converted to optional.
  *
  * ---
@@ -9,10 +9,12 @@ import type { AnyFunction } from "./AnyFunction";
  *
  * @example
  * function fn(a: number, b: string) {}
- * 
+ *
  * type A = PartialParameters<typeof fn> // [a?: number, b?: string]
  */
 
-export type PartialParameters<F extends AnyFunction> = F extends (...args: infer P) => any
+export type PartialParameters<F extends AnyFunction> = F extends (
+  ...args: infer P
+) => any
   ? Partial<P>
   : never;

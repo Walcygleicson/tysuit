@@ -2,7 +2,7 @@
  * Union of all native JavaScript TypedArrays. Does not include ArrayBuffer, DataView, and SharedArrayBuffer.
  *
  * ---
- * @category *`(union)`*
+ * @category *`union`*
  */
 export type TypedArray =
   | Int8Array

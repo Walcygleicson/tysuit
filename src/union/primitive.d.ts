@@ -2,7 +2,7 @@
  * Union of primitive types.
  * 
  * ---
- * @category *`(union)`*
+ * @category *`union`*
  */
 export type Primitive =
   | string

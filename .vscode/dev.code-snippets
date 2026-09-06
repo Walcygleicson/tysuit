@@ -1,0 +1,72 @@
+{
+	"tsd-auto": {
+		"prefix": "#tsd",
+		"include": "*.test-d.ts",
+		"body": [
+			"import {$1} from 'tsd'",
+			"import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"../src\"",
+			"$0"
+		],
+		"description": "Escreve a declaração de import do tsd e importa de \"src\" um módulo com o mesmo nome do arquivo atual."
+	},
+
+	"import type { THIS_FILE } from \"tynest\"": {
+		"prefix": "#import-THIS_FILE",
+		"include": "*.d.ts",
+		"body": [
+			"import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"tynest\"",
+			"$0"
+		],
+		"description": "Importa um módulo com o mesmo nome do arquivo atual."
+	},
+
+	"Template completo para @example": {
+		"prefix": "@example-auto",
+		"include": "*.d.ts",
+		"body": [
+			"@example",
+			"* import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"tynest\"",
+			"* $0"
+		],
+		"description": "Marcador @example com declaração de import type de um módulo com o mesmo nome do arquivo atual."
+	},
+
+	"TypeName<> Template":{
+		"prefix": "#type-name",
+		"include": ["*.d.ts", "*.test-d.ts"],
+		"body": "${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$1> $0",
+		"description": "Escreve um tipo genérico com o mesmo nome do arquivo atual."
+	},
+
+	"tsd-expect-type": {
+		"prefix": "@expect-type",
+		"include": "*.test-d.ts",
+		"body": "expectType<${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$1>>($2)\n$0"
+	},
+	"tsd-expect-assignable": {
+		"prefix": "@expect-assignable",
+		"include": "*.test-d.ts",
+		"body": "expectAssignable<${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$1>>($2)\n$0"
+	},
+
+	"Create any var":{
+		"prefix": "#c-any",
+		"include": "*.test-d.ts",
+		"body": "const any = undefined as any"
+	},
+
+	"internal-type": {
+		"prefix": "@internal",
+		"include": "*.d.ts",
+		"body": [
+			"@private",
+			"* @category *`_internal`*"
+		]
+	},
+
+	"Test describe 🧪": {
+		"prefix": "#test-region",
+		"include": "*.test-d.ts",
+		"body": "//#region 🧪 ${1}:"
+	}
+}

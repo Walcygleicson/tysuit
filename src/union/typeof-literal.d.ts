@@ -3,7 +3,7 @@
  * Union of string literals returned by the `typeof` operator.
  * 
  * ---
- * @category *`(union)`*
+ * @category *`union`*
  */
 export type TypeofLiteral =
   | 'string'

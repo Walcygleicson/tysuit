@@ -3,12 +3,13 @@ import type { IsUppercase } from "../src"
 
 // expectType<IsUppercase<"">>()
 
+//🧪 Verdadeiro:
 expectType<IsUppercase<"HI">>(true)
 expectType<IsUppercase<" HI ">>(true)
 expectType<IsUppercase<"1HI">>(true)
 expectType<IsUppercase<" 1.Ã">>(true)
 
-expectType<IsUppercase<string>>(false)
+//🧪 Falso:
 expectType<IsUppercase<"">>(false)
 expectType<IsUppercase<' '>>(false)
 expectType<IsUppercase<'   a'>>(false);
@@ -18,3 +19,8 @@ expectType<IsUppercase<'ABCd'>>(false);
 expectType<IsUppercase<'12a'>>(false);
 expectType<IsUppercase<'.a'>>(false);
 expectType<IsUppercase<' 1.ã'>>(false);
+
+// 🧪 string, any e never
+expectType<IsUppercase<string>>(false)
+expectType<IsUppercase<any>>(false);
+expectType<IsUppercase<never>>(false);

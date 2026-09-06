@@ -10,6 +10,7 @@ expectAssignable<RGBATuple>([23, 56, 255, 0.5]);
 expectAssignable<RGBATuple>([12, 233, 1, 0]);
 expectAssignable<RGBATuple>([0, 0, 0, 1]);
 
+//#region 🧪 Espera erro:
 expectError<RGBATuple>([0, 0, 0, 1.2]);
 expectError<RGBATuple>([0, 0, 0, -1])
 expectError<RGBATuple>([0, 0, 0, 2]);

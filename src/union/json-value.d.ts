@@ -3,7 +3,7 @@
  * Union of valid types in JSON.
  * 
  * ---
- * @category *`(union)`*
+ * @category *`union`*
  */
 export type JSONValue =
   | string

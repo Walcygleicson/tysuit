@@ -1,15 +1,14 @@
 import { NumericString } from "../pattern/numeric-string";
 
 /**
- * Converts a numeric string literal into its corresponding numeric literal.  
- * Returns `never` if the string does not match a number convertible to the `number` type.
+ * Converts a numeric string literal into its corresponding numeric literal. Returns `never` if the string does not match a number convertible to the `number` type.
  * 
  * ---
  * @template S The valid numeric string literal. Although the **`NumericString`** type is more permissive, only canonical representations of numbers are converted to the corresponding `number` type.
  * @category *`string > number`*
  * 
  * @example
- * import type { StringToNumber } from "tybox"
+ * import type { StringToNumber } from "tynest"
  * 
  * type A = StringToNumber<"1"> // 1
  * type B = StringToNumber<"1.5"> // 1.5

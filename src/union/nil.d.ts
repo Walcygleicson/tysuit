@@ -2,6 +2,6 @@
  * Union of null and undefined types.
  * 
  * ---
- * @category *`(union)`*
+ * @category *`union`*
  */
 export type Nil = null | undefined

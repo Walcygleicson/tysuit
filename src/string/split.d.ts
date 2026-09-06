@@ -1,8 +1,10 @@
+import type { IsEqual } from "../guard";
+
 /**
- * @internal
- * @private Empacota a lógica neste utilitário para proteger o parâmetro **`Acc`** que é um acumulador interno do tipo.
+ * Empacota a lógica neste utilitário para proteger o parâmetro **`Acc`** que é um acumulador interno do tipo.
+ * @private
  */
-type _SplitChars<S extends string, Acc extends string[] = []> = S extends `${infer Head}${infer Rest}`
+type _SplitChars<S extends string, Acc extends string[] = []> = IsEqual<S, any> extends true? never : S extends `${infer Head}${infer Rest}`
   ? _SplitChars<Rest, [...Acc, Head]>
   : Acc;
 
@@ -11,10 +13,10 @@ type _SplitChars<S extends string, Acc extends string[] = []> = S extends `${inf
  * 
  * ---
  * @template S The string to split.
- * @category *`(string)`*
+ * @category *`string`*
  * 
  * @example
- * import type { Split } from "tybox";
+ * import type { Split } from "tynest";
  * 
  * type A = Split<"Hello"> // ["H", "e", "l", "l", "o"]
  * type B = Split<""> // []

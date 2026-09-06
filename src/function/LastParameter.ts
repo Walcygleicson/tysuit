@@ -1,4 +1,4 @@
-import type { AnyFunction } from "./AnyFunction";
+import type { AnyFunction } from '../pattern';
 /**
  * Extracts the type of the last parameter of a function. If the function has no parameters, the resulting type is **`never`**.
  *

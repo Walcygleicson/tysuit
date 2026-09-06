@@ -1,4 +1,4 @@
-import type { AnyFunction } from "./AnyFunction";
+import type { AnyFunction } from './any-function';
 
 /**
  * Creates a tuple containing the types of a function's parameters, except for the first one. If the function has no parameters, the resulting type is an empty tuple.
@@ -15,4 +15,5 @@ import type { AnyFunction } from "./AnyFunction";
  * type B = TailParameters<noParams> // []
  *
  */
-export type TailParameters<T extends AnyFunction> = Parameters<T> extends [any, ...infer Rest] ? Rest : [];
+export type TailParameters<T extends AnyFunction> =
+  Parameters<T> extends [any, ...infer Rest] ? Rest : [];

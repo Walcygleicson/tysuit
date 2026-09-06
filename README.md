@@ -1,29 +1,25 @@
-# tybox
+<img src="./asset/logo-alt.png" alt="Logo do projeto" width="70%" heigth="300" style="margin: auto 15%"/>
 
-> Essential utility types for TypeScript.
+## Professional Utility Types for TypeScript
 
-`tybox` is a TypeScript utility type library, organized by category, designed to cover the most common everyday use cases without the need to rewrite the same types across project after project.
+Tynest é uma coleção de **utilitários de tipos avançados** para TypeScript, projetada para oferecer **segurança, clareza e consistência** em projetos que dependem fortemente de tipagem estática.  
+
+Todos os utilitários são **type-only** e exportados de `index.d.ts`, organizados em categorias como **string**, **number**, **array**, **object**, **union**, **pattern** e **guard**.  
+
+Cada tipo trata cuidadosamente os casos de `any` e `never`, evitando ambiguidades e garantindo resultados previsíveis.
 
 ---
 
-## Installation
+## ✨ Features
+- **Type Guards** para validar `any`, `never` e `unknown`.  
+- **String utilities** para manipulação de literais (`SplitFirst`, `Split`, etc.).  
+- **Number utilities** como `Absolute` para valores numéricos e bigint.  
+- **Array utilities** como `ArrayTail` para extrair elementos.  
+- **Object utilities** como `OmitReadonly` para filtrar propriedades imutáveis.  
+- **Union utilities** como `TypedArray` para representar coleções nativas.  
 
+---
+
+## 🚀 Instalação
 ```bash
-npm install -D tybox
-```
-
----
-
-## Usage
-
-```typescript
-import type { NthParameter, DeepPartial } from 'tybox';
-```
-
-All types are exported directly from the package root.
-
----
-
-## License
-
-MIT
+npm install tynest

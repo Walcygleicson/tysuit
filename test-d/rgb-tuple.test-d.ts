@@ -8,7 +8,7 @@ expectAssignable<RGBTuple>([0, 22, 255] as RGBTuple);
 expectAssignable<RGBTuple>([0, 0, 0] as RGBTuple);
 expectAssignable<RGBTuple>([255, 255, 255] as RGBTuple);
 
-//❌
+//#region 🧪 Espera erro:
 expectError<RGBTuple>([]);
 expectError<RGBTuple>([0, 0, 256]);
 expectError<RGBTuple>([0, 0, -1]);

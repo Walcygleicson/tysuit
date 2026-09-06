@@ -1,4 +1,4 @@
-import type { AnyFunction } from "./AnyFunction";
+import type { AnyFunction } from './any-function';
 
 /**
  * Extracts the types of a function's parameters based on the provided indices. If an index is out of scope, **`never`** is included.
@@ -15,8 +15,9 @@ import type { AnyFunction } from "./AnyFunction";
  * type B = PickParameters<fn, [0, 10]> // [number, never]
  *
  */
-export type PickParameters<T extends AnyFunction, I extends readonly number[]> = {
-    [K in keyof I]: Parameters<T> extends { [N in I[K]]: infer P }
-        ? P
-        : never;
+export type PickParameters<
+  T extends AnyFunction,
+  I extends readonly number[],
+> = {
+  [K in keyof I]: Parameters<T> extends { [N in I[K]]: infer P } ? P : never;
 };
