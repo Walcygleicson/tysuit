@@ -12,7 +12,7 @@ type _FalseBranch = [any, never, false, boolean];
  * @category *`logic`*
  *
  * @example
- * import type { If } from "tynest"
+ * import type { If } from "tysuit"
  *
  * // Example of a type representing a lamp with a switch.
  * type Lights<On extends boolean> = If<On, "Lights on!", "Lights off!">

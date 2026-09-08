@@ -6,7 +6,7 @@
  * @category *`guard`*
  *
  * @example
- * import type { IsAny } from "tynest"
+ * import type { IsAny } from "tysuit"
  *
  * type A = IsAny<any> // true
  * type B = IsAny<string> // false

@@ -7,7 +7,7 @@ import type { IsOptionalKey } from "../guard";
  * @category *`object > union`*
  * 
  * @example
- * import type { OptionalKeyOf } from "tynest"
+ * import type { OptionalKeyOf } from "tysuit"
  * 
  * type T = {name: string, age?: number, email?: string}
  * type A = OptionalKeyOf<T> // "age" | "email"

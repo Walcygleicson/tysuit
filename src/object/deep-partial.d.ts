@@ -8,7 +8,7 @@ import type { NonRecursive } from '../union';
  * @category *`object`*
  *
  * @example
- * import type { DeepPartial } from "tynest"
+ * import type { DeepPartial } from "tysuit"
  * 
  * type T = { x: { name: string, age: number } }
  * type A = DeepPartial<T> // { x?: { name?: string, age?: number } }

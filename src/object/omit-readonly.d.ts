@@ -8,7 +8,7 @@ import type { IsEqual } from "../guard";
  * @category *`object`*
  *
  * @example
- * import type { OmitReadonly } from "tynest"
+ * import type { OmitReadonly } from "tysuit"
  * 
  * type T = { readonly a: number; readonly b: string; c: boolean }
  * type A = OmitReadonly<T> // {c: boolean }

@@ -9,7 +9,7 @@ import type { AnyFunction } from '../pattern/any-function';
  * @category *`function`*
  * 
  * @example
- * import type { FirstParameter } from "tynest"
+ * import type { FirstParameter } from "tysuit"
  * 
  * type A = FirstParameter<(a: number, b: string, c: boolean) => any> // number
  * type B = FirstParameter<() => any> // never

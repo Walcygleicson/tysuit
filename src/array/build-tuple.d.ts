@@ -13,7 +13,7 @@ type _Build<L, T, Acc extends unknown[] = []> = number extends L? T[]: Acc['leng
  * @category *`array`*
  *
  * @example
- * import type { BuildTuple } from "tynest"
+ * import type { BuildTuple } from "tysuit"
  * 
  * type A = BuildTuple<3, string> // [string, string, string]
  * type B = BuildTuple<2, { name: string; age: number }> // [{ name: string; age: number }, { name: string; age: number }]

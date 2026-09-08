@@ -7,7 +7,7 @@ import type { IsAny } from "./is-any";
  * @category *`guard > string`*
  *
  * @example
- * import type { IsUppercase } from "tynest"
+ * import type { IsUppercase } from "tysuit"
  *
  * type A = IsUppercase<"HI"> // true
  * type B = IsUppercase<"HI123"> // true

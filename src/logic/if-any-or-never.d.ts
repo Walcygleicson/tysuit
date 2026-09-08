@@ -10,7 +10,7 @@ import type { IsAny, IsNever } from "../guard";
  * @category *`logic`*
  * 
  * @example
- * import type { IfAnyNever } from "tynest"
+ * import type { IfAnyNever } from "tysuit"
  * 
  * // Simulates a utility that throws an error when any or never is passed:
  * type InvalidTypeError<T> = IfAnyNever<T, "Error: Invalid 'any' | 'never'", "Pass">

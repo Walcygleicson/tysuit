@@ -20,7 +20,7 @@ type _MemberEquals<Members, U> = Members extends any
  * @category *`guard > array`*
  * 
  * @example
- * import type { Includes } from "tynest"
+ * import type { Includes } from "tysuit"
  * 
  * type A = Includes<[string, number, boolean], boolean> // true
  * type B = Includes<[string, ...number[]], number> // true

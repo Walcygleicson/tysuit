@@ -7,7 +7,7 @@ import type { R, G, B } from '../_internal/_index';
  * @category *`pattern > array`*
  *
  * @example
- * import type { RGBTuple } from "tynest"
+ * import type { RGBTuple } from "tysuit"
  *
  * const a: RGBTuple = [218, 165, 32] // ✅ Mustard yellow.
  * const b: RGBTuple = [0, 234, 299] // ❌ Type '299' cannot be assigned to type 'B'. ts(2322)

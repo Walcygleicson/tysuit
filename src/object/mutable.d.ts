@@ -6,7 +6,7 @@
  * @category *`object > array`*
  *
  * @example
- * import type { Mutable } from "tynest"
+ * import type { Mutable } from "tysuit"
  * 
  * // Objects:
  * type A = Mutable<{ readonly a: string; readonly b: number }> // { a: string; b: number }

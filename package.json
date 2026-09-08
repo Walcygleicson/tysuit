@@ -1,19 +1,39 @@
 {
-  "name": "tynest",
-  "version": "0.0.1",
-  "types": "./dist/index.d.ts",
+  "name": "tysuit",
+  "version": "0.1.0",
+  "description": "Coleção de utilitários de tipos avançados, type-only, para TypeScript.",
+  "types": "./src/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts"
+      "types": "./src/index.d.ts"
     }
   },
   "files": [
-    "dist"
+    "src"
   ],
   "scripts": {
     "build": "tsc",
     "test": "tsd"
   },
+  "keywords": [
+    "typescript",
+    "types",
+    "type-only",
+    "utility-types",
+    "type-utilities",
+    "type-safety"
+  ],
+  "author": "Walcygleicson M. Oliveira",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Walcygleicson/tysuit.git"
+  },
+  "homepage": "https://github.com/Walcygleicson/tysuit#readme",
+  "bugs": {
+    "url": "https://github.com/Walcygleicson/tysuit/issues"
+  },
+  "sideEffects": false,
   "devDependencies": {
     "tsd": "^0.33.0",
     "typescript": "^5.7.3"

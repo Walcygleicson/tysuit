@@ -8,7 +8,7 @@
  * ---
  * @category *`string > number`*
  * @example
- * import type { NumericString } from "tynest"
+ * import type { NumericString } from "tysuit"
  *
  * const a: NumericString = "50" // ✅ Compiles without errors.
  * const b: NumericString = "50xoxo" // ❌ "Type '50xoxo' cannot be assigned to type 'NumericString'. ts(2322)"

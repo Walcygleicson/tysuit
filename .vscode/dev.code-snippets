@@ -10,11 +10,11 @@
 		"description": "Escreve a declaração de import do tsd e importa de \"src\" um módulo com o mesmo nome do arquivo atual."
 	},
 
-	"import type { THIS_FILE } from \"tynest\"": {
+	"import type { THIS_FILE } from \"tysuit\"": {
 		"prefix": "#import-THIS_FILE",
 		"include": "*.d.ts",
 		"body": [
-			"import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"tynest\"",
+			"import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"tysuit\"",
 			"$0"
 		],
 		"description": "Importa um módulo com o mesmo nome do arquivo atual."
@@ -25,7 +25,7 @@
 		"include": "*.d.ts",
 		"body": [
 			"@example",
-			"* import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"tynest\"",
+			"* import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"tysuit\"",
 			"* $0"
 		],
 		"description": "Marcador @example com declaração de import type de um módulo com o mesmo nome do arquivo atual."
@@ -48,6 +48,11 @@
 		"include": "*.test-d.ts",
 		"body": "expectAssignable<${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$1>>($2)\n$0"
 	},
+	"tsd-expect-not-assignable": {
+		"prefix": "@expect-not-assignable",
+		"include": "*.test-d.ts",
+		"body": "expectNotAssignable<${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$1>>($2)\n$0"
+	},
 
 	"Create any var":{
 		"prefix": "#c-any",
@@ -68,5 +73,11 @@
 		"prefix": "#test-region",
 		"include": "*.test-d.ts",
 		"body": "//#region 🧪 ${1}:"
+	},
+
+	"Category Link":{
+		"prefix": "#link",
+		"include": "*.md",
+		"body": "- [$2](https://github.com/Walcygleicson/tysuit/tree/main/src/$1)"
 	}
 }

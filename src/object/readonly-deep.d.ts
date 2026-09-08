@@ -47,7 +47,7 @@ type _ApplyReadonlyDeep<T> = T extends readonly any[]
  * @category *`object`*
  * 
  * @example
- * import type { ReadonlyDeep } from "tynest"
+ * import type { ReadonlyDeep } from "tysuit"
  * 
  * type T = { x: number, y: { z: string[] } }
  * type B = ReadonlyDeep<T> // { readonly x: number, readonly y: { readonly z: string[] } }

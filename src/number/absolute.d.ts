@@ -14,7 +14,7 @@ type _AbsBigInt<N extends bigint> = `${N}` extends `-${infer P extends bigint}` 
  * @category *`number`*
  * 
  * @example
- * import type { Absolute } from "tynest"
+ * import type { Absolute } from "tysuit"
  * 
  * type A = Absolute<-5> // 5
  * type B = Absolute<10> // 10

@@ -9,7 +9,7 @@ import type { IfAnyOrNever } from "../logic";
  * @category *`guard > object`*
  * 
  * @example
- * import type { IsOptionalKey } from "tynest"
+ * import type { IsOptionalKey } from "tysuit"
  * 
  * type T = {a?: boolean, b: boolean}
  * 

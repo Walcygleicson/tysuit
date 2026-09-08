@@ -8,7 +8,7 @@ import type { IsNever } from "./is-never";
  * @category *`guard > number`*
  *
  * @example
- * import type { IsNegative } from "tynest"
+ * import type { IsNegative } from "tysuit"
  *
  * type A = IsNegative<-5> // true
  * type B = IsNegative<-1.5> // true

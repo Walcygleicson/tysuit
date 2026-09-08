@@ -8,7 +8,7 @@ import type { _FilterOnlyKey } from "../_internal/_filter-optional-key";
  * @category *`object`*
  * 
  * @example
- * import type { OmitRequired } from "tynest"
+ * import type { OmitRequired } from "tysuit"
  *
  * type A = OmitRequired<{ a: string; b: boolean; c?: number }> // { c?: number }
  */

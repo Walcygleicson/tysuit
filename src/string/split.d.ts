@@ -16,7 +16,7 @@ type _SplitChars<S extends string, Acc extends string[] = []> = IsEqual<S, any> 
  * @category *`string`*
  * 
  * @example
- * import type { Split } from "tynest";
+ * import type { Split } from "tysuit";
  * 
  * type A = Split<"Hello"> // ["H", "e", "l", "l", "o"]
  * type B = Split<""> // []

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./asset/logo2.png" alt="Logo do projeto" width="60%" />
+  <img src="./asset/logo.png" alt="Logo do projeto" width="60%" />
 
   <!-- <h1>tysuit</h1> -->
 
@@ -91,7 +91,7 @@ Internamente, os tipos são organizados por categoria — a listagem completa de
 
 ### Restringindo uma tupla a um formato específico
 
-O utilitário `RGBTuple`, da categoria [Pattern](https://github.com/Walcygleicson/tysuit/tree/main/src/pattern), restringe uma variável a receber corretamente uma tupla que representa uma cor RGB:
+O utilitário [RGBTuple](./src/pattern/rgb-tuple.d.ts), da categoria [Pattern](https://github.com/Walcygleicson/tysuit/tree/main/src/pattern), restringe uma variável a receber corretamente uma tupla que representa uma cor RGB:
 
 ```ts
 import type { RGBTuple } from "tysuit";
@@ -115,7 +115,7 @@ const ex1: NameTuple = ["Will", "Petter", "Anne"]; // ⚠️ Aceita qualquer str
 const ex2: NameTuple = [123, "Petter", "Anne"];    // ⚠️ Pior ainda: aceita qualquer tipo
 ```
 
-Com o utilitário `Includes`, da categoria [Guard](https://github.com/Walcygleicson/tysuit/tree/main/src/guard), é possível bloquear esse comportamento resolvendo o tipo para `never` sempre que `any` for detectado:
+Com o utilitário [Includes](./src/guard/includes.d.ts), da categoria [Guard](https://github.com/Walcygleicson/tysuit/tree/main/src/guard), é possível bloquear esse comportamento resolvendo o tipo para `never` sempre que `any` for detectado:
 
 ```ts
 import type { Includes } from "tysuit";
@@ -128,14 +128,14 @@ const ex3: WrongTuple = ["John", "Petter", "Anne"]; // ❌ O tipo 'string[]' nã
 
 type CorrectTuple = OnlyLiteralNames<["John", "Petter", "Anne"]>;
 const ex4: CorrectTuple = ["John", "Petter", "Anne"]; // ✅ Correto
-const ex5: CorrectTuple = ["Petter", "Anne", "John"]; // ❌ Literais nas posições erradas
+const ex5: CorrectTuple = ["Petter", "Anne", "John"]; // ❌ Erro esperado; literais nas posições erradas
 ```
 
 ---
 
 ## Requisitos
 
-- TypeScript 5.0 ou superior *(ajuste conforme a versão mínima realmente testada no projeto)*
+- TypeScript 5.0 ou superior.
 
 ---
 
@@ -152,4 +152,4 @@ Contribuições são bem-vindas. Antes de abrir um Pull Request:
 
 ## Licença
 
-*(definir a licença do projeto — MIT é o padrão mais comum para bibliotecas open-source deste tipo)*
+- [MIT](./LICENSE)

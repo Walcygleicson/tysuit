@@ -18,7 +18,7 @@ type _ReadonlyKey<T, K extends keyof T> = IsEqual< { [P in K]: T[P] }, { -readon
  * @category *`guard > object`*
  * 
  * @example
- * import type { IsReadonlyKey } from "tynest"
+ * import type { IsReadonlyKey } from "tysuit"
  * 
  * type T = {a: number, readonly b: number, readonly c: number}
  * 

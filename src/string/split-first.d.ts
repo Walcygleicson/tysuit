@@ -9,7 +9,7 @@ import type { IsEqual } from "../guard"
  *
  * @example
  *
- * import type { SplitFirst } from "tynest"
+ * import type { SplitFirst } from "tysuit"
  *
  * type A = SplitFirst<"Hello"> // ["H", "ello"]
  * type B = SplitFirst<string> // [string, string]

@@ -10,7 +10,7 @@ import type { IsNever } from "./is-never";
  * @category *`guard > array`*
  * 
  * @example
- * import type { IsTuple } from "tynest"
+ * import type { IsTuple } from "tysuit"
  * 
  * type A = IsTuple<[string, number]> // true
  * type B = IsTuple<(string | number)[]> // false

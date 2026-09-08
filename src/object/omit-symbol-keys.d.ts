@@ -6,7 +6,7 @@
  * @category *`object`*
  * 
  * @example
- * import type { OmitSymbolKeys } from "tynest"
+ * import type { OmitSymbolKeys } from "tysuit"
  * 
  * const SYM = Symbol()
  * 

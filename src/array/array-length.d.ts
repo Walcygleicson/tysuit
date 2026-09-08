@@ -9,7 +9,7 @@
  * @category *`array`*
  *
  * @example
- * import type { ArrayLength } from "tynest"
+ * import type { ArrayLength } from "tysuit"
  *
  * type A = ArrayLength<(string | number)[]> // number
  * type B = ArrayLength<[string, number]> // 2

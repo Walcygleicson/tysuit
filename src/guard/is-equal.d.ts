@@ -7,7 +7,7 @@
  * @category *`guard`*
  * 
  * @example
- * import type { IsEqual } from "tynest"
+ * import type { IsEqual } from "tysuit"
  * 
  * type A = IsEqual<string, string> // true
  * type B = IsEqual<{ a: string }, { a: string }> // true

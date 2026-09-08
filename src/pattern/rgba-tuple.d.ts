@@ -8,7 +8,7 @@ import type { R, G, B, A } from '../_internal/_index';
  *
  * @example
  *
- * import type { RGBATuple } from "tynest"
+ * import type { RGBATuple } from "tysuit"
  *
  * const a: RGBATuple = [153, 255, 51, 0.5] // ✅ Lime green with 50% opacity.
  * const b: RGBATuple = [0, 12, 255, 56] // ❌ Type '56' cannot be assigned to type 'A'. ts(2322)

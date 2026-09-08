@@ -6,7 +6,7 @@
  * @category *`guard`*
  *
  * @example
- * import type { IsNever } from "tynest"
+ * import type { IsNever } from "tysuit"
  *
  * type A = IsNever<never> // true
  * type B = IsNever<any> // false

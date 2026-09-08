@@ -8,7 +8,7 @@ import type { IsReadonlyArray } from "../guard";
  * @category *`array`*
  * 
  * @example
- * import type { ArrayTail } from "tynest"
+ * import type { ArrayTail } from "tysuit"
  * 
  * type A = ArrayTail<[string, number, boolean]> // [number, boolean]
  * type B = ArrayTail<any[]> // any[]

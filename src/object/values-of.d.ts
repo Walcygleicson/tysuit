@@ -6,7 +6,7 @@
  * @category *`object > union`*
  * 
  * @example
- * import type { ValuesOf } from "tynest"
+ * import type { ValuesOf } from "tysuit"
  * 
  * interface T { name: "John", age: 21, gender: "M" }
  * 

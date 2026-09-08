@@ -7,7 +7,7 @@
  * @category *`array`*
  * 
  * @example
- * import type { ArrayHead } from "tynest"
+ * import type { ArrayHead } from "tysuit"
  * 
  * type A = ArrayHead<[string, number, boolean]> // string
  * type B = ArrayHead<[any?, number?]> // any

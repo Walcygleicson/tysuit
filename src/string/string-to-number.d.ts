@@ -8,7 +8,7 @@ import { NumericString } from "../pattern/numeric-string";
  * @category *`string > number`*
  * 
  * @example
- * import type { StringToNumber } from "tynest"
+ * import type { StringToNumber } from "tysuit"
  * 
  * type A = StringToNumber<"1"> // 1
  * type B = StringToNumber<"1.5"> // 1.5

@@ -9,7 +9,7 @@ import type { IsEqual } from "./is-equal";
  * @category *`guard > array`*
  * 
  * @example
- * import type { IsReadonlyArray } from "tynest"
+ * import type { IsReadonlyArray } from "tysuit"
  * 
  * type A = IsReadonlyArray<["foo", "bar"]> // false
  * type B = IsReadonlyArray<readonly ["foo", "bar"]> // true

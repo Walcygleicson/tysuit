@@ -1,7 +1,7 @@
 # 🛡️ Guard
 ## Utilitários `type-guard` que validam qualquer tipo e retornam um literal booleano (**true** ou **false**)
 ```ts
-import type {Includes, IsOptionalKey} from "tynest"
+import type {Includes, IsOptionalKey} from "tysuit"
 
 // Verifica se um tipo está incluso em uma tupla:
 type Tuple = [string, boolean, any, never]
