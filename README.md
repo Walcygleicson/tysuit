@@ -1,41 +1,40 @@
 <div align="center">
-  <img src="./asset/logo.png" alt="Logo do projeto" width="60%" />
+  <img src="./asset/logo.png" alt="Project logo" width="60%" />
 
-  <!-- <h1>tysuit</h1> -->
 
   <p>
-    Uma biblioteca <strong>type-only</strong> com uma coleção de <strong>utilitários de tipos avançados</strong> para TypeScript, projetada para oferecer <strong>segurança, clareza e consistência</strong> em projetos que dependem fortemente de tipagem estática.
+    A <strong>type-only</strong> library providing a collection of <strong>advanced type utilities</strong> for TypeScript, designed to bring <strong>safety, clarity, and consistency</strong> to projects that rely heavily on static typing.
   </p>
 
   <p>
     <img src="https://img.shields.io/npm/v/tysuit?color=blue" alt="npm version" />
     <img src="https://img.shields.io/npm/dm/tysuit" alt="npm downloads" />
-    <img src="https://img.shields.io/npm/types/tysuit" alt="tipos incluídos" />
-    <img src="https://img.shields.io/github/license/Walcygleicson/tysuit" alt="licença" />
+    <img src="https://img.shields.io/npm/types/tysuit" alt="types included" />
+    <img src="https://img.shields.io/github/license/Walcygleicson/tysuit" alt="license" />
   </p>
 </div>
 
 ---
 
-## Índice
+## Table of Contents
 
-- [Por que tysuit?](#por-que-tysuit)
-- [Instalação](#instalação)
-- [Uso](#uso)
-- [Categorias](#categorias)
-- [Exemplos](#exemplos)
-- [Requisitos](#requisitos)
-- [Contribuindo](#contribuindo)
-- [Licença](#licença)
+- [Why tysuit?](#why-tysuit)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Categories](#categories)
+- [Examples](#examples)
+- [Requirements](#requirements)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## Por que tysuit?
+## Why tysuit?
 
-- **Type-only** — zero impacto em runtime; os utilitários existem apenas em tempo de compilação.
-- **Tratamento cuidadoso de `any` e `never`** — cada tipo evita ambiguidades e produz resultados previsíveis mesmo nos casos-limite.
-- **Organização por categoria** — os utilitários são separados internamente por domínio (array, função, objeto, etc.), facilitando a navegação e a manutenção.
-- **Importação única** — todos os utilitários são acessíveis diretamente da raiz do pacote, sem a necessidade de conhecer a estrutura interna:
+- **Type-only** — zero runtime footprint; the utilities exist only at compile time.
+- **Careful handling of `any` and `never`** — every type avoids ambiguity and produces predictable results even in edge cases.
+- **Organized by category** — utilities are internally separated by domain (array, function, object, etc.), making them easier to navigate and maintain.
+- **Single import point** — every utility is accessible directly from the package root, with no need to know the internal structure:
 
 ```ts
 import type { ReadonlyDeep, Primitive, NthParameter } from "tysuit";
@@ -43,7 +42,7 @@ import type { ReadonlyDeep, Primitive, NthParameter } from "tysuit";
 
 ---
 
-## Instalação
+## Installation
 
 ```bash
 npm install -D tysuit
@@ -59,63 +58,63 @@ pnpm add -D tysuit
 
 ---
 
-## Uso
+## Usage
 
-Importe qualquer utilitário diretamente da raiz do pacote:
+Import any utility directly from the package root:
 
 ```ts
 import type { RGBTuple, Includes } from "tysuit";
 ```
 
-Internamente, os tipos são organizados por categoria — a listagem completa de cada uma está disponível na seção [Categorias](#categorias).
+Internally, the types are organized by category — the full list of each is available in the [Categories](#categories) section.
 
 ---
 
-## Categorias
+## Categories
 
-| Categoria | Descrição |
+| Category | Description |
 |---|---|
-| [🔢 Array](https://github.com/Walcygleicson/tysuit/tree/main/src/array) | Manipulação de `array` e `tupla` |
-| [🔁 Function](https://github.com/Walcygleicson/tysuit/tree/main/src/function) | Manipulação de `funções` |
-| [🔢 Number](https://github.com/Walcygleicson/tysuit/tree/main/src/number) | Manipulação de `number` e `bigint` |
-| [🗃️ Object](https://github.com/Walcygleicson/tysuit/tree/main/src/object) | Manipulação de `objetos` |
-| [🔤 String](https://github.com/Walcygleicson/tysuit/tree/main/src/string) | Manipulação de `strings` |
-| [🛡️ Guard](https://github.com/Walcygleicson/tysuit/tree/main/src/guard) | Validação de tipos; reúne os utilitários `type-guard` das demais categorias |
-| [📚 Union](https://github.com/Walcygleicson/tysuit/tree/main/src/union) | União de tipos |
-| [📐 Pattern](https://github.com/Walcygleicson/tysuit/tree/main/src/pattern) | Definição de restrições de tipos |
-| [🧩 Logic](https://github.com/Walcygleicson/tysuit/tree/main/src/logic) | Operações lógicas booleanas |
+| [🔢 Array](https://github.com/Walcygleicson/tysuit/tree/main/src/array) | Utilities for `array` and `tuple` manipulation |
+| [🔁 Function](https://github.com/Walcygleicson/tysuit/tree/main/src/function) | Utilities for `function` manipulation |
+| [🔢 Number](https://github.com/Walcygleicson/tysuit/tree/main/src/number) | Utilities for `number` and `bigint` manipulation |
+| [🗃️ Object](https://github.com/Walcygleicson/tysuit/tree/main/src/object) | Utilities for `object` manipulation |
+| [🔤 String](https://github.com/Walcygleicson/tysuit/tree/main/src/string) | Utilities for `string` manipulation |
+| [🛡️ Guard](https://github.com/Walcygleicson/tysuit/tree/main/src/guard) | Type validation; gathers the `type-guard` utilities from the other categories |
+| [📚 Union](https://github.com/Walcygleicson/tysuit/tree/main/src/union) | Type union utilities |
+| [📐 Pattern](https://github.com/Walcygleicson/tysuit/tree/main/src/pattern) | Utilities for defining type constraints |
+| [🧩 Logic](https://github.com/Walcygleicson/tysuit/tree/main/src/logic) | Boolean logic operations |
 
 ---
 
-## Exemplos
+## Examples
 
-### Restringindo uma tupla a um formato específico
+### Constraining a tuple to a specific shape
 
-O utilitário [RGBTuple](./src/pattern/rgb-tuple.d.ts), da categoria [Pattern](https://github.com/Walcygleicson/tysuit/tree/main/src/pattern), restringe uma variável a receber corretamente uma tupla que representa uma cor RGB:
+The [RGBTuple](./src/pattern/rgb-tuple.d.ts) utility, from the [Pattern](https://github.com/Walcygleicson/tysuit/tree/main/src/pattern) category, constrains a variable to correctly accept a tuple representing an RGB color:
 
 ```ts
 import type { RGBTuple } from "tysuit";
 
-const color1: RGBTuple = [46, 139, 87];   // ✅ Cor verde oceano
+const color1: RGBTuple = [46, 139, 87];   // ✅ Sea green
 const color2: RGBTuple = [0, 45, 288];    // ❌ Type '288' cannot be assigned to type 'B'. ts(2322)
 const color3: RGBTuple = [0, 46];         // ❌ Source has 2 elements, but target allows only 3. ts(2322)
 ```
 
-### Impedindo a inserção de `any` em tuplas literais
+### Preventing `any` from being inserted into literal tuples
 
-Por padrão, o TypeScript permite que `any` seja inserido em uma tupla composta apenas por strings literais, o que enfraquece a checagem de tipos:
+By default, TypeScript allows `any` to be inserted into a tuple composed only of literal strings, which weakens type checking:
 
 ```ts
-// Restringe a tupla a conter apenas os nomes "John", "Anne" ou "Petter"
+// Restricts the tuple to contain only the names "John", "Anne", or "Petter"
 type TupleWith<T extends ("John" | "Anne" | "Petter")[]> = T;
 
 type NameTuple = TupleWith<[any, "Petter", "Anne"]>;
 
-const ex1: NameTuple = ["Will", "Petter", "Anne"]; // ⚠️ Aceita qualquer string na posição de "John"
-const ex2: NameTuple = [123, "Petter", "Anne"];    // ⚠️ Pior ainda: aceita qualquer tipo
+const ex1: NameTuple = ["Will", "Petter", "Anne"]; // ⚠️ Accepts any string in place of "John"
+const ex2: NameTuple = [123, "Petter", "Anne"];    // ⚠️ Even worse: accepts any type at all
 ```
 
-Com o utilitário [Includes](./src/guard/includes.d.ts), da categoria [Guard](https://github.com/Walcygleicson/tysuit/tree/main/src/guard), é possível bloquear esse comportamento resolvendo o tipo para `never` sempre que `any` for detectado:
+With the [Includes](./src/guard/includes.d.ts) utility, from the [Guard](https://github.com/Walcygleicson/tysuit/tree/main/src/guard) category, this behavior can be blocked by resolving the type to `never` whenever `any` is detected:
 
 ```ts
 import type { Includes } from "tysuit";
@@ -124,32 +123,32 @@ type OnlyLiteralNames<T extends ("John" | "Anne" | "Petter")[]> =
   Includes<T, any> extends true ? never : T;
 
 type WrongTuple = OnlyLiteralNames<[any, "Petter", "Anne"]>; // never
-const ex3: WrongTuple = ["John", "Petter", "Anne"]; // ❌ O tipo 'string[]' não pode ser atribuído ao tipo 'never'
+const ex3: WrongTuple = ["John", "Petter", "Anne"]; // ❌ Type 'string[]' cannot be assigned to type 'never'
 
 type CorrectTuple = OnlyLiteralNames<["John", "Petter", "Anne"]>;
-const ex4: CorrectTuple = ["John", "Petter", "Anne"]; // ✅ Correto
-const ex5: CorrectTuple = ["Petter", "Anne", "John"]; // ❌ Erro esperado; literais nas posições erradas
+const ex4: CorrectTuple = ["John", "Petter", "Anne"]; // ✅ Correct
+const ex5: CorrectTuple = ["Petter", "Anne", "John"]; // ❌ Expected error; literals in the wrong positions
 ```
 
 ---
 
-## Requisitos
+## Requirements
 
-- TypeScript 5.0 ou superior.
-
----
-
-## Contribuindo
-
-Contribuições são bem-vindas. Antes de abrir um Pull Request:
-
-1. Verifique se já existe uma *issue* relacionada ou abra uma descrevendo a mudança proposta.
-2. Siga a estrutura de categorias existente ao adicionar um novo utilitário.
-3. Garanta que o novo tipo trate corretamente os casos de `any` e `never`.
-4. Documente o utilitário com JSDoc, incluindo a tag `@category`.
+- TypeScript 5.0 or higher.
 
 ---
 
-## Licença
+## Contributing
+
+Contributions are welcome. Before opening a Pull Request:
+
+1. Check whether a related issue already exists, or open one describing the proposed change.
+2. Follow the existing category structure when adding a new utility.
+3. Make sure the new type correctly handles `any` and `never` cases.
+4. Document the utility with JSDoc, including the `@category` tag.
+
+---
+
+## License
 
 - [MIT](./LICENSE)
