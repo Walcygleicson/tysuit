@@ -9,3 +9,4 @@ export type { IsReadonlyArray } from "./is-readonly-array";
 export type { IsAny } from "./is-any";
 export type { IsNever } from "./is-never";
 export type { IsCamelCase } from "./is-camel-case";
+export type { IsPascalCase } from "./is-pascal-case";
