@@ -48,14 +48,15 @@ type _MalformedStringBy<S extends _Sep> =
  * ---
  * @template S A string para análise.
  * @template Sep O separador de `case`.
+ * @template Format "SCREAMING" valida caso onde a string deve estar inteiramente em maiúscula. "lower" (padrão) para caso onde a string deve estar inteiramente em minúscula.
  * 
  * @example
  * // Testa se o uso do separador "-" (kebab-case) está correto:
  * type A = _ValidateCaseFormatBy<"hello-world", "-"> // true
  * type B = _ValidateCaseFormatBy<"hello - world", "-"> // false
  */
-export type _ValidateCaseFormatBy<S extends string, Sep extends _Sep> = IfAnyOrNever<S, false,
-  S extends Lowercase<_StringWithSep<Sep>>
+export type _ValidateCaseFormatBy<S extends string, Sep extends _Sep, Format extends "lower" | "SCREAMING" = "lower"> = IfAnyOrNever<S, false,
+  S extends (Format extends "SCREAMING"? Uppercase<_StringWithSep<Sep>> : Lowercase<_StringWithSep<Sep>>) 
   ? S extends _MalformedStringBy<Sep> ? false : true
   : false
 >
