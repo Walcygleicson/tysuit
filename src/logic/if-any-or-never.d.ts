@@ -1,4 +1,4 @@
-import type { IsAny, IsNever } from "../guard";
+import type { IsEqual, IsNever } from "../guard";
 
 /**
  * Returns **`X`** when type **`T`** is strictly `any` or `never`; otherwise returns **`Y`**.
@@ -19,4 +19,4 @@ import type { IsAny, IsNever } from "../guard";
  * type B = InvalidTypeError<never> // "Error: Invalid 'any' | 'never'"
  * type C = InvalidTypeError<string> // "Pass"
  */
-export type IfAnyOrNever<T, X, Y> = IsAny<T> extends true? X : IsNever<T> extends true ? X : Y
+export type IfAnyOrNever<T, X, Y> = IsEqual<T, any> extends true? X : IsNever<T> extends true ? X : Y
