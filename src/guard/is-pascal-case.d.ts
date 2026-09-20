@@ -1,32 +1,37 @@
-import type { _CaseSep } from "../_internal/_case-sep";
-import type { IsUppercase } from "./is-uppercase";
-import type { IsNever } from "./is-never";
+import type { IsUppercase } from './is-uppercase';
+import type { IsStringLiteral } from './is-string-literal';
+import type { _NamingCaseSep } from '../_internal/_naming-case-sep';
 
 /**
- * Tests whether a string **`S`** is in `PascalCase` format and returns a boolean literal.
- * 
+* @private
+* 🔒 internal-helper
+*
+* ---
+* Implementa a validação do utilitário principal.
+*/
+type _ValidatePascalCase<S> = S extends `${infer F}${string}`
+  ? IsUppercase<F> extends true
+    ? S extends `${string}${_NamingCaseSep | ' '}${string}`
+      ? false
+      : IsUppercase<S> extends true
+        ? false
+        : true
+    : false
+  : false;
+
+/**
+ * Tests whether a string **`S`** is written in `PascalCase` format and returns a boolean literal.
+ *
  * ---
  * @template S The string to validate.
  * @category *`guard > string`*
- * 
+ *
  * @example
  * import type { IsPascalCase } from "tysuit"
- * 
+ *
  * type A = IsPascalCase<"HelloWorld"> // true
  * type B = IsPascalCase<"helloWorld"> // false (camelCase)
- * type C = IsPascalCase<"hello-world"> // false (kebab-case)
- * type D = IsPascalCase<"hello_world"> // false (snake_case)
- * type E = IsPascalCase<"hello.world"> // false (dot.case)
+ * type C = IsPascalCase<"Hello-World"> // false
  */
 export type IsPascalCase<S extends string> =
-  IsNever<S> extends true
-    ? false
-    : S extends `${infer F}${string}`
-      ? IsUppercase<F> extends true
-        ? S extends _CaseSep
-          ? false
-          : IsUppercase<S> extends true
-            ? false
-            : true
-        : false
-      : false;
+  IsStringLiteral<S> extends true ? _ValidatePascalCase<S> : false;
