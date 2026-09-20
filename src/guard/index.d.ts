@@ -1,12 +1,21 @@
+// #region generic
 export type { IsEqual } from './is-equal';
-export type { Includes } from './includes';
-export type { IsTuple } from './is-tuple';
-export type { IsNegative } from './is-negative';
-export type { IsOptionalKey } from "./is-optional-key";
-export type { IsReadonlyKey } from "./is-readonly-key";
-export type { IsReadonlyArray } from "./is-readonly-array";
 export type { IsAny } from "./is-any";
 export type { IsNever } from "./is-never";
+
+// #region number
+export type { IsNegative } from './is-negative';
+
+// #region object
+export type { IsOptionalKey } from "./is-optional-key";
+export type { IsReadonlyKey } from "./is-readonly-key";
+
+// #region array
+export type { IsTuple } from './is-tuple';
+export type { Includes } from './includes';
+export type { IsReadonlyArray } from "./is-readonly-array";
+
+// #region string
 export type { IsCamelCase } from "./is-camel-case";
 export type { IsPascalCase } from "./is-pascal-case";
 export type { IsSnakeCase } from "./is-snake-case";

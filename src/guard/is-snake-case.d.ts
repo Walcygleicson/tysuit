@@ -1,4 +1,4 @@
-import type { IsNever } from "./is-never";
+import type { _ValidateCaseFormatBy } from "../_internal/_validate-case-format-by";
 
 /**
  * Tests whether a string **`S`** is written in `snake_case` format and returns a boolean literal.
@@ -15,6 +15,4 @@ import type { IsNever } from "./is-never";
  * type C = IsSnakeCase<"hello"> // false (no "_" separator)
  * type D = IsSnakeCase<"HELLO_WORLD"> // false (SCREAMING_SNAKE_CASE)
  */
-export type IsSnakeCase<S extends string> = IsNever<S> extends true? false : S extends `${Lowercase<string>}_${Lowercase<string>}`
-  ? true
-  : false;
+export type IsSnakeCase<S extends string> = _ValidateCaseFormatBy<S, "_">
