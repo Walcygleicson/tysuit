@@ -1,3 +1,4 @@
+import type { _NamingCaseSep } from '../_internal/_naming-case-sep';
 import type { IsLowercase } from './is-lowercase';
 import type { IsStringLiteral } from './is-string-literal';
 
@@ -11,7 +12,7 @@ import type { IsStringLiteral } from './is-string-literal';
 type _ValidateCamelCase<S extends string> = 
   S extends `${infer First}${string}`
     ? IsLowercase<First> extends true // Primeiro caractere precisa ser alfabético e minúsculo. IsLowercase retorna false para não alfabéticos.
-      ? S extends `${string}${' ' | '_' | '.' | '-'}${string}` // Separadores inválidos.
+      ? S extends `${string}${_NamingCaseSep | " "}${string}` // Separadores inválidos.
         ? false
         : true
       : false // Primeiro caractere maiúsculo. PascalCase, não camelCase
