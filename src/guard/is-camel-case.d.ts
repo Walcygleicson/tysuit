@@ -1,20 +1,21 @@
 import type { IsLowercase } from './is-lowercase';
-import type { IfNever } from '../logic';
+import type { IsStringLiteral } from './is-string-literal';
 
 /**
 * @private
 * 🔒 internal-helper
 *
 * ---
-* Implementa a lógica pricipal para `IsCamelCase`.
+* Implementa a lógica de validação do utilitário principal.
 */
-type _ValidateCamelCase<S extends string> = S extends `${infer First}${string}`
-  ? IsLowercase<First> extends true // Primeiro caractere precisa ser alfabético e minúsculo. IsLowercase retorna false para não alfabéticos.
-    ? S extends `${string}${' ' | '_' | '.' | '-'}${string}` // Separadores inválidos.
-      ? false
-      : true
-    : false // Primeiro caractere maiúsculo. PascalCase, não camelCase
-  : false;
+type _ValidateCamelCase<S extends string> = 
+  S extends `${infer First}${string}`
+    ? IsLowercase<First> extends true // Primeiro caractere precisa ser alfabético e minúsculo. IsLowercase retorna false para não alfabéticos.
+      ? S extends `${string}${' ' | '_' | '.' | '-'}${string}` // Separadores inválidos.
+        ? false
+        : true
+      : false // Primeiro caractere maiúsculo. PascalCase, não camelCase
+    : false
 
 /**
  * Tests whether a string **`S`** is in `camelCase` format and returns a boolean literal.
@@ -32,4 +33,4 @@ type _ValidateCamelCase<S extends string> = S extends `${infer First}${string}`
  * type D = IsCamelCase<""> // false
  * type E = IsCamelCase<"123"> // false
  */
-export type IsCamelCase<S extends string> = IfNever<S, false, _ValidateCamelCase<S>>;
+export type IsCamelCase<S extends string> = IsStringLiteral<S> extends true? _ValidateCamelCase<S> : false // IsStringLiteral já valida casos de any, never e genérico string.

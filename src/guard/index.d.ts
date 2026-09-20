@@ -23,3 +23,4 @@ export type { IsDotCase } from "./is-dot-case";
 export type { IsKebabCase } from "./is-kebab-case";
 export type { IsUppercase } from './is-uppercase';
 export type { IsLowercase } from "./is-lowercase";
+export type { IsStringLiteral } from "./is-string-literal";
