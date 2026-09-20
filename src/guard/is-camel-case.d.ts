@@ -1,6 +1,20 @@
-import type { _CaseSep } from '../_internal/_case-sep';
-import type { IsNever } from './is-never';
-import type { IsUppercase } from './is-uppercase';
+import type { IsLowercase } from './is-lowercase';
+import type { IfNever } from '../logic';
+
+/**
+* @private
+* 🔒 internal-helper
+*
+* ---
+* Implementa a lógica pricipal para `IsCamelCase`.
+*/
+type _ValidateCamelCase<S extends string> = S extends `${infer First}${string}`
+  ? IsLowercase<First> extends true // Primeiro caractere precisa ser alfabético e minúsculo. IsLowercase retorna false para não alfabéticos.
+    ? S extends `${string}${' ' | '_' | '.' | '-'}${string}` // Separadores inválidos.
+      ? false
+      : true
+    : false // Primeiro caractere maiúsculo. PascalCase, não camelCase
+  : false;
 
 /**
  * Tests whether a string **`S`** is in `camelCase` format and returns a boolean literal.
@@ -13,22 +27,9 @@ import type { IsUppercase } from './is-uppercase';
  * import type { IsCamelCase } from "tysuit"
  *
  * type A = IsCamelCase<"helloWorld"> // true
- * type B = IsCamelCase<"hello-world"> // false (kebab-case)
+ * type B = IsCamelCase<"hello"> // true
  * type C = IsCamelCase<"HelloWorld">  // false (PascalCase)
- * type D = IsCamelCase<"hello_world"> // false (snake_case)
- * type E = IsCamelCase<"hello.world"> // false (dot.case)
- *
- * // ⚠️ The type cannot determine whether " " or "1" is written in camelCase, so it infers true.
- * type F = IsCamelCase<" "> // true
- * type G = IsCamelCase<"1"> // true
+ * type D = IsCamelCase<""> // false
+ * type E = IsCamelCase<"123"> // false
  */
-export type IsCamelCase<S extends string> =
-  IsNever<S> extends true
-    ? false
-    : S extends `${infer F}${string}`
-      ? IsUppercase<F> extends false
-        ? S extends _CaseSep
-          ? false
-          : true
-        : false
-      : false;
+export type IsCamelCase<S extends string> = IfNever<S, false, _ValidateCamelCase<S>>;
