@@ -12,8 +12,16 @@
     "src"
   ],
   "scripts": {
-    "build": "tsc",
-    "test": "tsd"
+    "dev": "tsd",
+    "t-array": "node --watch --watch-path=./test-d/test-array watch-tsd-script.mjs test-array",
+    "t-string": "node --watch --watch-path=./test-d/test-string watch-tsd-script.mjs test-string",
+    "t-object": "node --watch --watch-path=./test-d/test-object watch-tsd-script.mjs test-object",
+    "t-number": "node --watch --watch-path=./test-d/test-number watch-tsd-script.mjs test-number",
+    "t-function": "node --watch --watch-path=./test-d/test-function watch-tsd-script.mjs test-function",
+    "t-union": "node --watch --watch-path=./test-d/test-union watch-tsd-script.mjs test-union",
+    "t-guard": "node --watch --watch-path=./test-d/test-guard watch-tsd-script.mjs test-guard",
+    "t-pattern": "node --watch --watch-path=./test-d/test-pattern watch-tsd-script.mjs test-pattern",
+    "t-logic": "node --watch --watch-path=./test-d/test-logic watch-tsd-script.mjs test-logic"
   },
   "keywords": [
     "typescript",
