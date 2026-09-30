@@ -5,3 +5,4 @@ export type { AnyFunction } from "./any-function";
 
 //#region Number
 export type { Zero } from "./zero";
+export type { Infinity, NegativeInfinity, PositiveInfinity } from "./infinity";
