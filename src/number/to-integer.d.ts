@@ -11,18 +11,18 @@ import type { StringToNumber } from "../string";
 type _ExtractIntPart<N extends number> = `${N}` extends `${infer I}.${string}` ? StringToNumber<I> : N;
 
 /**
- * Returns the integer part of a numeric literal **`N`** if it has a floating point, otherwise just returns it.
+ * Returns a numeric literal **`N`** converted to an integer.
  * 
  * ---
  * @template N The target number.
  * @category *`number`*
  * 
  * @example
- * import type { IntPart } from "tysuit"
+ * import type { ToInteger } from "tysuit"
  * 
- * type A = IntPart<1.5> // 1
- * type B = IntPart<-10.5> // -10
- * type C = IntPart<10> // 10
- * type D = IntPart<number> // number
+ * type A = ToInteger<1.5> // 1
+ * type B = ToInteger<-10.5> // -10
+ * type C = ToInteger<10> // 10
+ * type D = ToInteger<number> // number
  */
-type IntPart<N extends number> = IsAny<N> extends true? never : _ExtractIntPart<N>
+type ToInteger<N extends number> = IsAny<N> extends true? never : _ExtractIntPart<N>
