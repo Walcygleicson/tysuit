@@ -8,6 +8,7 @@ export type { IsUnion } from "./is-union";
 export type { IsNegative } from './is-negative';
 export type { IsGreaterThan } from "./is-greater-than";
 export type { IsNumberLiteral } from "./is-number-literal";
+export type { IsInteger } from "./is-integer";
 
 // #region object
 export type { IsOptionalKey } from "./is-optional-key";
