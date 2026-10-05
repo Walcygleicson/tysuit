@@ -100,11 +100,12 @@ type _IsLiteralEntries<A extends number, B extends number> = number extends A | 
     ? false : true
 
 /**
- * Retorna `true` se o literal numérico **`A`** for maior que **`B`**, caso contrário, `false`.
+ * Returns `true` if the numeric literal **`A`** is greater than **`B`**,
+ * otherwise `false`.
  *
  * ---
- * @template A Literal numérico a ser comparado.
- * @template B Literal numérico de referência.
+ * @template A Numeric literal to be compared.
+ * @template B Numeric literal of reference.
  * @category *`guard > number`*
  *
  * @example

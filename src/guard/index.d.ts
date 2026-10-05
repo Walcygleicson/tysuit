@@ -2,9 +2,12 @@
 export type { IsEqual } from './is-equal';
 export type { IsAny } from "./is-any";
 export type { IsNever } from "./is-never";
+export type { IsUnion } from "./is-union";
 
 // #region number
 export type { IsNegative } from './is-negative';
+export type { IsGreaterThan } from "./is-greater-than";
+export type { IsNumberLiteral } from "./is-number-literal";
 
 // #region object
 export type { IsOptionalKey } from "./is-optional-key";
@@ -24,3 +27,4 @@ export type { IsKebabCase } from "./is-kebab-case";
 export type { IsUppercase } from './is-uppercase';
 export type { IsLowercase } from "./is-lowercase";
 export type { IsStringLiteral } from "./is-string-literal";
+export type { IsDigit } from "./is-digit";
