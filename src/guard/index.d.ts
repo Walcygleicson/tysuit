@@ -9,6 +9,7 @@ export type { IsNegative } from './is-negative';
 export type { IsGreaterThan } from "./is-greater-than";
 export type { IsNumberLiteral } from "./is-number-literal";
 export type { IsInteger } from "./is-integer";
+export type { IsFloat } from "./is-float";
 
 // #region object
 export type { IsOptionalKey } from "./is-optional-key";
