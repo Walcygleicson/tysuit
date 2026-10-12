@@ -30,3 +30,4 @@ export type { IsUppercase } from './is-uppercase';
 export type { IsLowercase } from "./is-lowercase";
 export type { IsStringLiteral } from "./is-string-literal";
 export type { IsDigit } from "./is-digit";
+export type { IsRGBString } from "./is-rgb-string";
