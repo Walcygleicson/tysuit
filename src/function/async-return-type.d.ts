@@ -1,7 +1,7 @@
 import type { AsyncFunction } from "../pattern";
 
 /**
- * Returns the unwrapped resolved type from the return of an asynchronous function. Alternative to the native `ReturnType` type, which returns the type wrapped in `Promise<T>` or `PromiseLike<T>`.
+ *Extracts the resolved type from the return of an asynchronous function. Unlike the native `ReturnType`, it unwraps `Promise<T>/PromiseLike<T>` to `T`.
  *
  * ---
  * @template F The asynchronous function.
