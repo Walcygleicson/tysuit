@@ -1,10 +1,2 @@
-export type { FirstParameter } from "./first-parameter"
-export type { NthParameter } from "./nth-parameter"
-
-export type * from "./LastParameter"
-export type * from "./TailParameters"
-export type * from "./PickParameters"
-export type * from "./omit-parameters"
-export type * from "./RequiredParameters"
-export type * from "./PartialParameters"
-export type * from "./PickPartialParameters"
+export type { FirstParameter } from './first-parameter';
+export type { NthParameter } from './nth-parameter';
