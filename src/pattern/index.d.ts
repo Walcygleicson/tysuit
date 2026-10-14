@@ -1,4 +1,6 @@
+//#region Function
 export type { AnyFunction } from "./any-function";
+export type { AsyncFunction } from "./async-function";
 
 //#region  Array
 export type { RGBTuple } from "./rgb-tuple";
