@@ -7,3 +7,4 @@ export type { TypeofLiteral } from "./typeof-literal"
 export type { Nil } from "./nil"
 export type { Byte } from "./byte";
 export type { NonRecursive } from "./non-recursive";
+export type { ExcludeStrict } from "./exclude-strict";
