@@ -5,3 +5,4 @@ export type { BuildTuple } from "./build-tuple"
 export type { ElementOf } from "./element-of";
 export type { ArrayIndices } from "./array-indices";
 export type { TupleShape } from "./tuple-shape";
+export type { ArrayExclude } from "./array-exclude";
