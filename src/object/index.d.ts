@@ -13,3 +13,4 @@ export type { DeepPartial } from "./deep-partial";
 export type { ReadonlyDeep } from "./readonly-deep";
 
 export type { RenameKey } from "./rename-key";
+export type { ReplaceKey } from "./replace-key";
