@@ -9,8 +9,9 @@ export type { Nil } from "./nil"
 export type { Byte } from "./byte";
 export type { NonRecursive } from "./non-recursive";
 
-//#region Manipulação:
+//#region Manipulação/Verificação:
 export type { ExcludeStrict } from "./exclude-strict";
 export type { UnionToIntersection } from "./union-to-intersection";
 export type { UnionToTuple } from "./union-to-tuple";
 export type { LastMember } from "./last-member";
+export type { UnionLength } from "./union-length";
