@@ -1,19 +1,35 @@
-import type { IsReadonlyArray } from "../guard";
+import type { IsReadonlyArray, IsAny } from '../guard';
 
 /**
- * Extracts all elements of a array except the first one, and returns them in a new tuple.
- * 
+ * Retorna uma tupla ou array contendo os elementos de **`T`** exceto o primeiro elemento.
+ *
  * ---
- * @template T The target array.
+ * @template T Array ou tupla
  * @category *`array`*
- * 
+ *
  * @example
  * import type { ArrayTail } from "tysuit"
  * 
- * type A = ArrayTail<[string, number, boolean]> // [number, boolean]
- * type B = ArrayTail<any[]> // any[]
- * type C = ArrayTail<readonly [any, ...string[]]> // readonly string[]
+ * // 1️⃣ Tupla fixa:
+ * type A = ArrayTail<readonly [0, 1, 2, 3]> // readonly [1, 2, 3]
+ * 
+ * // 2️⃣ Elementos rest:
+ * type B = ArrayTail<[0, 1, ...string[]]> // [1, ...string[]]
+ * 
+ * // 3️⃣ Array genérico:
+ * type C = ArrayTail<string[]> // string[]
+ * 
+ * // 4️⃣ Resulta em uma tupla vazia:
+ * type D = ArrayTail<["foo"]> // []
+ * type E = ArrayTail<[]> // []
  */
-export type ArrayTail<T extends readonly unknown[]> = T extends readonly [any?, ...infer Rest extends readonly unknown[]]
-  ? IsReadonlyArray<T> extends true ? Readonly<Rest> : Rest
-  : [];
+export type ArrayTail<T extends readonly unknown[]> =
+  IsAny<T> extends true
+    ? any[]
+    : T extends readonly []
+      ? T
+      : T extends readonly [any?, ...infer Rest]
+        ? IsReadonlyArray<T> extends true
+          ? Readonly<Rest>
+          : Rest
+        : never;
