@@ -1,19 +1,28 @@
-
 /**
- * Extracts the first element of a tuple. Returns unknown if the tuple is empty.
- * 
+ * Returns the first element of a tuple or array.
+ *
  * ---
- * @template T The target tuple.
+ * @template T The target tuple or array.
  * @category *`array`*
- * 
+ *
  * @example
  * import type { ArrayHead } from "tysuit"
- * 
- * type A = ArrayHead<[string, number, boolean]> // string
- * type B = ArrayHead<[any?, number?]> // any
- * type C = ArrayHead<[]> // unknown
- * type D = ArrayHead<[...unknown[]]> // unknown
+ *
+ * // 1️⃣ Fixed tuple:
+ * type A = ArrayHead<[0, 1, 2]> // 0
+ *
+ * // 2️⃣ Generic array:
+ * type B = ArrayHead<string[]> // string
+ *
+ * // 3️⃣ Optional element:
+ * type C = ArrayHead<[string?, number?]> // string | undefined
+ *
+ * // 4️⃣ Left rest:
+ * type D = ArrayHead<[...string, 5]> // string | 5
+ * // See:
+ * const d1: [...string, 5] = [5] // ✅ (first element 5)
+ * const d2: [...string, 5] = ["foo", "bar", 5] // ✅ (first element "foo" => 'string')
  */
-export type ArrayHead<T extends readonly unknown[]> = T extends readonly [(infer H)?, ...any[]]
-  ? H
-  : unknown
+export type ArrayHead<T extends readonly unknown[]> = T extends readonly []
+  ? never
+  : T[0];
