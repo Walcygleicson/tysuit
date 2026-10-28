@@ -1,5 +1,3 @@
-import type { IfAny } from "../logic";
-
 /**
  * Returns a union of the element types of a tuple or array. Returns `never` for an empty array `[]`.
  *
@@ -15,4 +13,4 @@ import type { IfAny } from "../logic";
  * type C = ElementOf<[1, 2, string?]> // 1 | 2 | string | undefined (optional element produces undefined)
  * type D = ElementOf<[]> // never
  */
-export type ElementOf<T extends readonly unknown[]> = IfAny<T, never, T[number]>
+export type ElementOf<T extends readonly unknown[]> = T[number]

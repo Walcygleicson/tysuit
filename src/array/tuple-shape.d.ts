@@ -9,18 +9,19 @@
  * @example
  * import type { TupleShape } from "tysuit"
  *
+ * // 1️⃣
  * type A = TupleShape<readonly [string, number]> // readonly [unknown, unknown]
  *
- * // Optional element:
+ * // 2️⃣ Optional element:
  * type B = TupleShape<[string, number?]> // [unknown, unknown?]
  *
- * // Rest elements:
+ * // 3️⃣ Rest elements:
  * type C = TupleShape<[string, number, ...any[]]> // [unknown, unknown, ...unknown[]]
  *
- * // Copy with generically typed elements:
+ * // 4️⃣ Copy with generically typed elements:
  * type D = TupleShape<[string, number?, ...boolean[]], any> // [any, any?, ...any[]]
  *
- * // any cases:
+ * // 5️⃣ any cases:
  * type E = TupleShape<any> // unknown[]
  */
 export type TupleShape<T extends readonly unknown[], E = unknown> = { [K in keyof T]: E }
