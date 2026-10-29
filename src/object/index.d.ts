@@ -12,6 +12,7 @@ export type { ReadonlyKeysOf } from "./readonly-keys-of";
 export type { DeepPartial } from "./deep-partial";
 export type { ReadonlyDeep } from "./readonly-deep";
 export type { Widen } from "./widen";
+export type { WidenDeep } from "./widen-deep";
 
 export type { RenameKey } from "./rename-key";
 export type { ReplaceKey } from "./replace-key";
