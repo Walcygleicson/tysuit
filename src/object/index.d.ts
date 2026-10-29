@@ -1,5 +1,5 @@
 export type { Mutable } from "./mutable"
-export type { ValuesOf } from "./values-of"
+export type { ValueOf } from "./value-of"
 export type { OmitSymbolKeys } from "./omit-symbol-keys"
 export type { OmitOptional } from "./omit-optional"
 export type { OmitRequired } from "./omit-required"
