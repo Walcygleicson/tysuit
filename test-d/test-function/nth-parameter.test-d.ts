@@ -13,7 +13,7 @@ type F = (a: string, b: boolean, c?: number, ...d: any[]) => any;
 
 expectType<NthParameter<F, 0>>(string)
 expectType<NthParameter<F, 1>>(boolean)
-expectType<NthParameter<F, 2>>(number)
+expectType<NthParameter<F, 2>>(number as number | undefined)
 expectType<NthParameter<F, 3>>(any)
 expectType<NthParameter<(...args: string[]) => any, 0>>(string)
 

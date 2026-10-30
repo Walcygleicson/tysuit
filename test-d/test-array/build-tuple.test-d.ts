@@ -1,23 +1,27 @@
-import { expectAssignable, expectNotAssignable} from "tsd"
+import { expectType} from "tsd"
 import type { BuildTuple } from "../../src"
+import {string, number, never} from "../const"
 
-// expectAssignable<BuildTuple<>>()
+//#region 🧪 Tupla de comprimento fixo:
+expectType<BuildTuple<3, string>>([string, string, string])
+expectType<BuildTuple<0, string>>([])
+expectType<BuildTuple<2, BuildTuple<3, number>>>([[number, number, number], [number, number, number]] as [[number, number, number], [number, number, number]])
 
-const string = "" as string
-const number = 0 as number
+// #region 🧪 União de tipo dos elementos:
+expectType<BuildTuple<2, (string | number)>>([string, number] as [string | number, string | number])
+expectType<BuildTuple<2, (string | number)>>([number, string] as [string | number, string | number])
 
-//🧪 Usar o genérico number em vez de um literal para especificar o comprimento:
-expectAssignable<BuildTuple<number, string>>([])
+//#region 🧪 União de literal de comprimento:
+expectType<BuildTuple<1 | 2, string>>([string] as [string] | [string, string])
 
-// 🧪 Uso comum:
-expectAssignable<BuildTuple<3, string>>([string, string, string])
-expectAssignable<BuildTuple<2, { a: number }>>([{ a: 1 }, { a: 1 }])
-expectAssignable<BuildTuple<0, string>>([])
-expectAssignable<BuildTuple<2, BuildTuple<3, number>>>([[number, number, number], [number, number, number]])
+//#region 🧪 Readonly:
+expectType<BuildTuple<2, readonly string[]>>([[string], [string]] as [readonly string[], readonly string[]])
 
-// 🧪 Com union:
-expectAssignable<BuildTuple<2, (string | number)>>([string, number])
-expectAssignable<BuildTuple<2, (string | number)>>([number, string])
+//#region 🧪 Caso de any:
+expectType<BuildTuple<any, string>>([string] as string[])
 
-// 🧪 Não atribuível:
-expectNotAssignable<BuildTuple<2, string>>([string])
+//#region 🧪 Caso de never:
+expectType<BuildTuple<never, string>>(never)
+
+//#region 🧪 Comprimento indefinido:
+expectType<BuildTuple<number, string>>([string] as string[])

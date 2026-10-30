@@ -32,4 +32,4 @@ expectType<IsEqual<number[], [number]>>(false)
 
 //🧪 União:
 expectType<IsEqual<number | string, number | string>>(true);
-expectType<IsEqual<number | string, string>>(false);
+expectType<IsEqual<number | string, string>>(false)
