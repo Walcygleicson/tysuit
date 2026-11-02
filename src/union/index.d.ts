@@ -15,3 +15,4 @@ export type { UnionToIntersection } from "./union-to-intersection";
 export type { UnionToTuple } from "./union-to-tuple";
 export type { LastMember } from "./last-member";
 export type { UnionLength } from "./union-length";
+export type { KeyOfUnion } from "./key-of-union";
