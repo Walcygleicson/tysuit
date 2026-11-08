@@ -21,3 +21,4 @@ export type { RGBString } from "./rgb-string";
 
 //#region Object:
 export type { NonEmptyObject } from "./non-empty-object";
+export type { JSONArray, JSONObject, JSONPrimitive, JSONValue } from "./json";
