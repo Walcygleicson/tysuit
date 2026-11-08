@@ -1,55 +1,31 @@
-import type { ArrayTail } from '../array';
-import type { IsTuple } from '../guard';
+import type { IsAny } from '../guard/is-any';
 import type { NonRecursive } from '../union';
 
 /**
- * Testa se uma tupla tem o primeiro elemento obrigatório.
- * 
- * @template P A tupla.
- * @private
- */
-type _IsRequiredHead<P extends readonly any[]> = P extends readonly [any, ...any[]]
-  ? true
-  : false;
-
-/**
- * Aplica readonly em uma tupla
- * 
- * @private
- */
-type _ReadonlyDeepTuple<T extends readonly any[]> = T extends readonly []
-  ? readonly []
-  : _IsRequiredHead<T> extends true
-    ? readonly [ReadonlyDeep<T[0]>, ..._ReadonlyDeepTuple<ArrayTail<T>>]
-    : readonly [ReadonlyDeep<T[0]>?, ..._ReadonlyDeepTuple<ArrayTail<T>>];
-
-/**
- * Implementação final do utilitário.
- * 
- * @private
- */
-type _ApplyReadonlyDeep<T> = T extends readonly any[]
-    ? false extends IsTuple<T>
-      ? T extends ReadonlyArray<infer U> // Array sem comprimento fixo.
-        ? ReadonlyArray<ReadonlyDeep<U>>
-        : never
-      : _ReadonlyDeepTuple<T> // Tupla de comprimento fixo ou com opcionais.
-    : T extends object
-      ? { readonly [K in keyof T]: ReadonlyDeep<T[K]> }
-      : T;
-
-
-/**
- * Recursively mark all members of **`T`** as `readonly`.
+ * Makes all properties of **`T`** recursively `readonly`.
  *
  * ---
- * @template T The target type.
+ * @template T The object for filtering.
  * @category *`object`*
- * 
+ *
  * @example
  * import type { ReadonlyDeep } from "tysuit"
- * 
- * type T = { x: number, y: { z: string[] } }
- * type B = ReadonlyDeep<T> // { readonly x: number, readonly y: { readonly z: string[] } }
+ *
+ * // 1️⃣ Common example:
+ * type A = ReadonlyDeep<{a: number, b: {x: string}}> // { readonly a: number, readonly b: { readonly x: string}}
+ *
+ * // 2️⃣ 'array' case:
+ * type B = ReadonlyDeep<{a: [{x: number}]}> // { readonly a: readonly [{ readonly x: number}]}
+ * type C = ReadonlyDeep<["foo", [{x: number}]]> // readonly ["foo", readonly[{ readonly x: number}]]
+ *
+ * // 3️⃣ 'any' case:
+ * type D = ReadonlyDeep<any> // any
  */
-export type ReadonlyDeep<T> = T extends NonRecursive? T : _ApplyReadonlyDeep<T>
+export type ReadonlyDeep<T> =
+  IsAny<T> extends true
+    ? any
+    : T extends NonRecursive
+      ? T
+      : T extends object
+        ? { readonly [K in keyof T]: ReadonlyDeep<T[K]> }
+        : T;
