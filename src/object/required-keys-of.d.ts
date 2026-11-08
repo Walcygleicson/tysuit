@@ -1,5 +1,4 @@
 import type { IsEqual } from "../guard";
-import type { IfAny } from "../logic";
 
 /** @internal Extrai as chaves obrigatórias de **`T`**. */
 type _ExtractRequiredKey<T> = {
@@ -12,8 +11,7 @@ type _ExtractRequiredKey<T> = {
 }[keyof T];
 
 /**
- * Extracts the union of required keys from object **`T`**; if there are
- * none, returns `never`.
+ * Extracts the union of required keys from **`T`**.
  *
  * ---
  * @template T The target object.
@@ -34,4 +32,4 @@ type _ExtractRequiredKey<T> = {
  * type E = RequiredKeysOf<{}> // never
  * type F = RequiredKeysOf<any> // any
  */
-export type RequiredKeysOf<T> = IfAny<T, any, T extends unknown ? _ExtractRequiredKey<T> : never>
+export type RequiredKeysOf<T extends object> = IsEqual<T, any> extends true? any : T extends unknown ? _ExtractRequiredKey<T> : never
