@@ -1,6 +1,6 @@
 import {expectType} from 'tsd'
 import type { ArrayExclude } from "../../src"
-import {never} from "../const"
+import {never, string} from "../const"
 
 type Numbers = [0, 1, 2, 3]
 type Letters = ["a", "b", "c"]
@@ -15,6 +15,14 @@ expectType<ArrayExclude<Numbers, number>>([]) // Remove todos os numbers
 expectType<ArrayExclude<Numbers, any>>([])
 expectType<ArrayExclude<Numbers, unknown>>([])
 
+//#region 🧪 Elemento opcional:
+expectType<ArrayExclude<[0, 1?, 2?], 0>>([1, 2] as [1?, 2?])
+expectType<ArrayExclude<[0, 1?, 2?], 2>>([0, 1] as [0, 1?])
+
+//#region 🧪 Elemento rest:
+expectType<ArrayExclude<[0, ...string[]], 0>>([string] as string[])
+expectType<ArrayExclude<[0, ...string[]], string>>([0])
+expectType<ArrayExclude<[0, ...(1 | 2 | 3)[]], 3>>([0] as [0, ...(1 | 2)[]])
 
 //#region 🧪 Remover genérico:
 expectType<ArrayExclude<[0, 1, "a", "b"], string>>([0, 1])

@@ -7,6 +7,9 @@ expectType<BuildTuple<3, string>>([string, string, string])
 expectType<BuildTuple<0, string>>([])
 expectType<BuildTuple<2, BuildTuple<3, number>>>([[number, number, number], [number, number, number]] as [[number, number, number], [number, number, number]])
 
+//#region 🧪 Elemento opcional:
+expectType<BuildTuple<2, [0, 1?]>>([[0, undefined], [0, undefined]] as [[0, 1?], [0, 1?]])
+
 // #region 🧪 União de tipo dos elementos:
 expectType<BuildTuple<2, (string | number)>>([string, number] as [string | number, string | number])
 expectType<BuildTuple<2, (string | number)>>([number, string] as [string | number, string | number])

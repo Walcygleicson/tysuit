@@ -1,6 +1,6 @@
 import {expectType} from 'tsd'
 import type { ElementOf } from "../../src"
-import {number, unknown, never, any} from "../const"
+import {number, unknown, never, any, string} from "../const"
 
 //#region 🧪 Tupla fixa:
 expectType<ElementOf<[number | string]>>(number as number | string)
@@ -12,6 +12,7 @@ expectType<ElementOf<unknown[]>>(unknown)
 //#region 🧪 Elemento ...rest:
 expectType<ElementOf<[number, ...[]]>>(number)
 expectType<ElementOf<[any, ...string[]]>>(any) // any | string colapsa para any
+expectType<ElementOf<[0, 1, ...string[]]>>(string as 0 | 1 | string)
 
 //#region 🧪 Elemento opcional:
 expectType<ElementOf<[1, 2, string?]>>( undefined as 1 | 2 | string | undefined) // Elemento opcional produz undefined.
