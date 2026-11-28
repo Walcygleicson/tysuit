@@ -26,4 +26,4 @@ type _IsOptional<R extends _Requirement> = R extends "optional" ? true : R exten
  * @private
  * @category *`_internal`*
  */
-export type _FilterOnlyKey<R extends _Requirement, T> = { [K in keyof T as IsOptionalKey<T, K> extends _IsOptional<R> ? K : never]: T[K] }
+//export type _FilterOnlyKey<R extends _Requirement, T> = { [K in keyof T as IsOptionalKey<T, K> extends _IsOptional<R> ? K : never]: T[K] }
