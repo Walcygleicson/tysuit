@@ -1,0 +1,47 @@
+{
+    "[@ts] @ts-expect-error with type": {
+        "prefix": ">ts-err",
+        "include": "*.test-d.ts",
+        "body": [
+            "//@ts-expect-error",
+            "type _${1/(.*)/${1:/pascalcase}/} = ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$2>$0"
+        ]
+    },
+
+    "[@ts] @ts-expect-error with const": {
+        "prefix": ":ts-err",
+        "include": "*.test-d.ts",
+        "body": [
+            "//@ts-expect-error",
+            "const _$1 :${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} = $2"
+        ]
+    },
+
+    // #region tsd matchers
+    "[tsd] expect-type with (<T>)": {
+        "prefix": ">type",
+        "include": "*.test-d.ts",
+        "body": "expectType<$1>(T as ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$2>)$0"
+    },
+
+    "[tsd] expect-type basic": {
+        "prefix": ":type",
+        "include": "*.test-d.ts",
+        "body": "expectType<$1>(T as ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/})$0"
+    },
+
+    "[tsd] expect-assignable with (<>)": {
+        "prefix": ">assignale",
+        "include": "*.test-d.ts",
+        "body": "expectAssignable<$1>(T as ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/}<$2>)$0"
+    },
+
+    "[tsd] expect-assignable basic": {
+        "prefix": ":assignale",
+        "include": "*.test-d.ts",
+        "body": "expectAssignable<$1>(T as ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/})$0"
+    },
+    // #endregion
+
+    // _______________________________________
+}

@@ -1,0 +1,126 @@
+{
+    // #region @internal:
+    "Test Region Template": {
+        "prefix": "\"#\"",
+        "include": "test-template.code-snippets",
+        "body": "\"// #region 🧪 $1:\\n\",",
+    },
+
+    "Snippet Template": {
+        "prefix": "\":\"",
+        "include": "test-template.code-snippets",
+        "body": [
+            "\"[tsd] Test Template for <$1>\": {",
+            "\t\"prefix\": \"@tsd-$1\",",
+            "\t\"include\": \"*.test-d.ts\",",
+            "\t\"body\": [",
+            "\t\t\"import { T, expectType } from './index'\",",
+            "\t\t\"import type { \\${TM_FILENAME_BASE/([^.]+).*/\\${1:/pascalcase}/} } from '../index'\",",
+            "",
+            "\t\t\"// #region 🧪 Padrão:\\n\",",
+            "\t\t$2",
+            "\t\t\"// #region 🧪 Caso de 'any':\\n\",",
+            "\t\t\"// #region 🧪 Caso de 'never':\\n\",",
+            "\t\t\"// #region 🧪 Caso de 'unknown':\\n\",",
+            "\t\t\"// #region 🧪 Caso de 'void':\\n\",",
+            "\t\t\"// #region 🧪 Espera erro:\",",
+            "\t]",
+            "},"
+        ]
+    },
+    // #endregion
+
+    // ___________________ >><< ________________________
+
+    // #region TEMPLATES:
+    "[.test-d] Test Template for <number>": {
+        "prefix": "@tsd-number",
+        "include": "*.test-d.ts",
+        "body": [
+            "import { T, expectType } from './'",
+            "import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from '../index'",
+            "",
+            "// #region 🧪 Padrão:\n",
+            "// #region 🧪 Inteiro positivo:\n",
+            "// #region 🧪 Inteiro negativo:\n",
+            "// #region 🧪 União de 'number' inteiro:\n",
+            "// #region 🧪 Float positivo:\n",
+            "// #region 🧪 Float negativo:\n",
+            "// #region 🧪 União de 'number' float:\n",
+            "// #region 🧪 Infinito positivo:\n",
+            "// #region 🧪 Infinito negativo:\n",
+            "// #region 🧪 União com infinity:\n",
+            "// #region 🧪 Zero:\n",
+            "// #region 🧪 Bigint positivo:\n",
+            "// #region 🧪 Bigint negativo:\n",
+            "// #region 🧪 União de Bigint:\n",
+            "// #region 🧪 União Mista:\n",
+            "// #region 🧪 Genérico 'number':\n",
+            "// #region 🧪 Genérico 'bigint':\n",
+            "// #region 🧪 Caso de 'any':\n",
+            "// #region 🧪 Caso de 'never':\n",
+            "// #region 🧪 Caso de 'unknown':",
+        ]
+    },
+
+    "[tsd] Test Template for <function>": {
+        "prefix": "@tsd-function",
+        "include": "*.test-d.ts",
+        "body": [
+            "import { T, expectType } from './'",
+            "import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from '../index'",
+            "",
+            "// #region 🧪 Padrão:\n",
+            "// #region 🧪 Parâmetros obrigatórios:\n",
+            "// #region 🧪 Parâmetros opcionais:\n",
+            "// #region 🧪 Parâmetros readonly:\n",
+            "// #region 🧪 Parâmetros ...rest:\n",
+            "// #region 🧪 Sem parâmetros:\n",
+            "// #region 🧪 Um único parâmetro:\n",
+            "// #region 🧪 Parâmetro de união de tipos:\n",
+            "// #region 🧪 Parâmetro genérico '<T>(a: T) => T':\n",
+            "// #region 🧪 União de funções:\n",
+            "// #region 🧪 Sobrecarga de função:\n",
+            "// #region 🧪 Retorno 'void':\n",
+            "// #region 🧪 Retorno tipado:\n",
+            "// #region 🧪 União de retorno:\n",
+            "// #region 🧪 Caso de 'any':\n",
+            "// #region 🧪 Caso de 'never':\n",
+            "// #region 🧪 Caso de 'unknown:'\n",
+            "// #region 🧪 Caso de 'void':\n",
+            "// #region 🧪 Espera erro:",
+        ]
+    },
+
+    "[tsd] Test Template for <array>": {
+        "prefix": "@tsd-array",
+        "include": "*.test-d.ts",
+        "body": [
+            "import { T, expectType } from './index'",
+            "import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from '../index'",
+    
+            "// #region 🧪 Padrão:\n",
+            "// #region 🧪 Tupla fixa:\n",
+            "// #region 🧪 Array genérico:\n",
+            "// #region 🧪 Array vazio:\n",
+            "// #region 🧪 Um único elemento:\n",
+            "// #region 🧪 Readonly array:\n",
+            "// #region 🧪 Elemento opcional:\n",
+            "// #region 🧪 Elemento rest à direita:\n",
+            "// #region 🧪 Elemento rest à esquerda:\n",
+            "// #region 🧪 Comprimento genérico 'number':\n",
+            "// #region 🧪 Comprimento inválido (valor negativo e decimal):\n",
+            "// #region 🧪 União de literal de comprimento:\n",
+            "// #region 🧪 União de tipo de elemento:\n",
+            "// #region 🧪 União de array:\n",
+            "// #region 🧪 Caso de 'any':\n",
+            "// #region 🧪 Caso de 'never':\n",
+            "// #region 🧪 Caso de 'unknown':\n",
+            "// #region 🧪 Caso de 'void':\n",
+            "// #region 🧪 Espera erro:",
+        ]
+    },
+
+    // #endregion
+    
+}
