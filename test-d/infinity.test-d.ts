@@ -1,6 +1,6 @@
-import { T, expectType, expectNotType } from './';
-import type { Infinity } from '../index';
-
+import { expectType, expectNotType } from 'tsd'
+import { T } from './test-helpers'
+import type { Infinity } from '../index'
 
 // #region 🧪 Válido:
 expectType<1e309 | -1e309>(T as Infinity);

@@ -1,5 +1,7 @@
-import { T, expectType } from './'
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
 import type { Byte } from '../index'
+
 
 /** Produz a união dos literais de 0 a 255 */
 type B<N extends number = 256, Acc extends number[] = []> =

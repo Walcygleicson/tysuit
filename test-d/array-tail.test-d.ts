@@ -1,5 +1,6 @@
-import { T, expectType } from './index'
-import type { ArrayTail } from "../index"
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
+import type { ArrayTail } from '../index'
 
 // #region 🧪 Tupla:
 expectType<[1,2,3]>(T as ArrayTail<[0, 1, 2, 3]>)

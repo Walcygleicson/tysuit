@@ -1,5 +1,7 @@
-import { T, expectType, expectNotType } from './'
+import { expectType, expectNotType } from 'tsd'
+import { T } from './test-helpers'
 import type { PositiveInfinity } from '../index'
+
 
 // < 1e+308 Finito
 // > 1e+308 Infinito

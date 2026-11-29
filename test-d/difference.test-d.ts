@@ -1,5 +1,6 @@
-import {T, expectType} from './index'
-import type { Difference } from "../index"
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
+import type { Difference } from '../index'
 
 // #region 🧪 União de literais:
 expectType<"b" | 0>(T as Difference<"a" | "b" | 1, "a" | 0 | 1>)

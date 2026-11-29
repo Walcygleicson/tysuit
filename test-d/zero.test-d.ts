@@ -1,5 +1,7 @@
-import { T, expectType, expectAssignable } from './'
+import { expectType, expectAssignable} from 'tsd'
+import { T } from './test-helpers'
 import type { Zero } from '../index'
+
 
 //#region 🧪 Valid:
 expectType<0 | 0n>(T as Zero)

@@ -1,10 +1,7 @@
 import { expectType } from 'tsd'
+import { string, number, any, never, unknown } from './test-helpers'
 import type { FirstParameter } from '../index'
-const string = "" as string,
-    number = 0 as number,
-    any = null as any,
-    never = null as never,
-    unknown = null as unknown
+
 
 //#region 🧪 Parâmetros obrigatórios:
 expectType<FirstParameter<(a: string, b: number) => any>>(string);

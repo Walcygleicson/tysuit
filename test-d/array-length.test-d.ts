@@ -1,5 +1,6 @@
-import {T, expectType } from './index'
-import type { ArrayLength } from "../index"
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
+import type { ArrayLength } from '../index'
     
 
 // #region 🧪 Tupla fixa:

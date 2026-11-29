@@ -1,6 +1,6 @@
-import {T, expectType } from './index'
-import type { ArrayIndices } from "../index"
-
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
+import type { ArrayIndices } from '../index'
 
 //#region 🧪 Tupla fixa:
 expectType<0 | 1 | 2>(T as ArrayIndices<["a", "b", "c"]>)

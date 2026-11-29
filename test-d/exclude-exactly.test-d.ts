@@ -1,9 +1,6 @@
-import {T, expectNotType, expectType } from './index'
-import type { ExcludeExactly } from "../index"
-
-const any = null as any
-const never = null as never
-const number = 0 as number
+import { expectType, expectNotType } from 'tsd'
+import { any, never, number } from './test-helpers'
+import type { ExcludeExactly } from '../index'
 
 type T = "a" | "b" | number;
 type O = { a: "a", b: "b" } | { a: 1, b: 2 };

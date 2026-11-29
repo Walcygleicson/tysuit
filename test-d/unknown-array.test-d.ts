@@ -1,6 +1,7 @@
-import { T, expectType } from './'
-import type { UnknownArray } from "../index"
-    
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
+import type { UnknownArray } from '../index'
+
 //#region 🧪 Básico:
 expectType<readonly unknown[]>(T as UnknownArray)
 

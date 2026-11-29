@@ -1,4 +1,5 @@
-import { T, expectType, expectAssignable } from './'
+import { expectType, expectAssignable } from 'tsd'
+import { T } from './test-helpers'
 import type { AnyFunction } from '../index'
 
 //#region 🧪 Sem tipagem de retorno e parâmetro:

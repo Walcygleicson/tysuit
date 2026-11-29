@@ -1,6 +1,6 @@
-import { T, expectType } from './index'
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
 import type { ElementOf } from '../index'
-
 
 // #region 🧪 Padrão:
 

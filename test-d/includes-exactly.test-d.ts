@@ -1,7 +1,6 @@
-import { T, expectType } from './index'
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
 import type { IncludesExactly } from '../index'
-
-// #region 🧪 Padrão:
 
 // #region 🧪 Tupla fixa:
 expectType<true>(T as IncludesExactly<[number, string], number>)

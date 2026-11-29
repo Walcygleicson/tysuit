@@ -1,7 +1,6 @@
-import { T, expectType, expectNotType } from './'
-import type { ArrayHead } from "../index"
-
-    
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
+import type { ArrayHead } from '../index'
 
 // #region 🧪 Tupla fixa:
 expectType<0>(T as ArrayHead<[0, 1, 2]>)

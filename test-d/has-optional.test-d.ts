@@ -1,8 +1,7 @@
-import { expectType} from 'tsd'
-import type { HasOptional } from "../index"
+import { expectType } from 'tsd'
+import { SYM, boolean} from './test-helpers'
+import type { HasOptional } from '../index'
 
-const boolean = true as boolean,
-    unique_symbol = Symbol()
 
 // #region 🧪 Objeto literal:
 expectType<HasOptional<{ a?: number, b: string }>>(true)
@@ -15,8 +14,8 @@ expectType<HasOptional<{ readonly a?: number }>>(true)
 expectType<HasOptional<{ readonly a: number }>>(false)
 
 // #region 🧪 Chave simbólica:
-expectType<HasOptional<{ [unique_symbol]?: any }>>(true)
-expectType<HasOptional<{[unique_symbol]: any}>>(false)
+expectType<HasOptional<{ [SYM]?: any }>>(true)
+expectType<HasOptional<{[SYM]: any}>>(false)
 
 // #region 🧪 Chave numérica:
 expectType<HasOptional<{ 0?: number, 1: number }>>(true)

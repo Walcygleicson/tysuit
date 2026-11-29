@@ -1,4 +1,5 @@
-import {T, expectError, expectType } from "./"
+import { expectType } from "tsd"
+import { T } from "./test-helpers"
 import type { Absolute } from "../index"
 
 //#region 🧪 Inteiro negativo:

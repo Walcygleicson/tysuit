@@ -1,6 +1,6 @@
-import { T, expectType} from "./index"
-import type { BuildTuple } from "../index"
-
+import { expectType } from 'tsd'
+import { T } from './test-helpers'
+import type { BuildTuple } from '../index'
 
 //#region 🧪 Tupla de comprimento fixo:
 expectType<[string, string, string]>(T as BuildTuple<3, string>)
