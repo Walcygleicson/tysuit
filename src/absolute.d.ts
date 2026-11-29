@@ -1,4 +1,4 @@
-import type { Infinity, PositiveInfinity } from "../.todo/refactor/infinity";
+import type { Infinity, PositiveInfinity } from "./number-basics";
 
 /** @internal Retira o sinal negativo de um number. */
 type _AbsNumber<N extends number | bigint> = `${N}` extends `-${infer P extends number}` ? P : N extends Infinity? PositiveInfinity : N

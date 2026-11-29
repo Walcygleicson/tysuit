@@ -1,4 +1,4 @@
-import type { IsReadonlyArray } from '../.todo/refactor/is-readonly-array';
+import type { IsReadonlyArray } from './is-readonly-array';
 import type { IsAny } from './guard-basics';
 
 /**
@@ -27,7 +27,8 @@ import type { IsAny } from './guard-basics';
  * type D1 = ArrayTail<any> // => any[]
  * type D2 = ArrayTail<never> // => never
  */
-export type ArrayTail<T extends readonly unknown[]> = IsAny<T> extends true
+export type ArrayTail<T extends readonly unknown[]> =
+  IsAny<T> extends true
     ? any[]
     : T extends readonly []
       ? T
