@@ -44,9 +44,6 @@
  * const g1: PrefixedRecord<"_", number> = {[Symbol()]: "foo"} // Valid
  * const g2: PrefixedRecord<"_"> = {[Symbol()]: 1, a: 2} // Error
  */
-export type PrefixedRecord<
-  K extends string | number,
-  T = any,
-> = string extends K
+export type PrefixedRecord<K extends string | number, T = any> = string extends K
   ? Record<string, T> // Ramo para o caso de chave "" quando K for definido como 'any'. Sem este, um objeto {"": 1} dá erro.
   : { [Key in `${K}${string}`]: T };

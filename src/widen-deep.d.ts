@@ -17,7 +17,7 @@ type _WidenObjects<T> = 'size' extends keyof T // filtro para Map e Set
 
 /**
  * Returns **`T`** with property literals recursively widened to their equivalent primitive.
- * * Unlike [Widen](https://github.com/Walcygleicson/tysuit/blob/main/src/widen.d.ts), this one can also recursively widen types such as `Set<T>`, `Map<K, T>`, and `Promise<T>/PromiseLike<T>`.
+ * * Unlike [Widen](https://github.com/Walcygleicson/tysuit/blob/main/src/widen.d.ts), this one can also recursively widen types such as `Set<T>`, `Map<K, V>`, and `Promise<T>/PromiseLike<T>`.
  *
  * ---
  * @template T The target type.
