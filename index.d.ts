@@ -54,6 +54,8 @@ export type { ValueOf } from "./src/value-of";
 export type { RequiredKeysOf } from "./src/required-keys-of";
 export type { OptionalKeysOf } from "./src/optional-keys-of";
 export type { ReadonlyKeysOf } from "./src/readonly-keys-of";
+// Guard:
+export type { IsOptionalKey } from "./src/is-optional-key";
 //#endregion
 
 //_____________________________________________________
