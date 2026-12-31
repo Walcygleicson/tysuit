@@ -1,3 +1,15 @@
 {
+    "terminal.integrated.profiles.windows": {
+    "PowerShell (Projeto)": {
+      "source": "PowerShell",
+      "args": [
+        "-NoProfile",
+        "-NoExit",
+        "-File",
+        "${workspaceFolder}/.vscode/powershell-profile.ps1"
+      ]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell (Projeto)",
     "js/ts.tsdk.path": "node_modules\\typescript\\lib"
 }

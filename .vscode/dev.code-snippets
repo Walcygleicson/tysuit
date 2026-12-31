@@ -5,60 +5,7 @@
 		"include": "dev.code-snippets",
 		"body": "\"// #region 🧪 $1:\\n\",",
 	},
-	"tsd-auto": {
-		"prefix": "#tsd",
-		"include": "*.test-d.ts",
-		"body": [
-			"import { expectType, expectNotType } from 'tsd'",
-			"import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"../../src\"",
-			"\t",
-			"$0",
-			"// #region 🧪 União de tipos:",
-			"\t",
-			"// #region 🧪 Caso de any:",
-			"\t",
-			"// #region 🧪 Retorna never:"
-		],
-		"description": "Escreve a declaração de import do tsd e importa de \"src\" um módulo com o mesmo nome do arquivo atual."
-	},
-
-	"tsd-template [object]": {
-		"prefix": "#tsd-object",
-		"include": "*.test-d.ts",
-		"body": [
-			"import { expectType} from 'tsd'",
-			"import {} from \"../const\"",
-			"import type { ${TM_FILENAME_BASE/([^.]+).*/${1:/pascalcase}/} } from \"../../src\"",
-			"",
-			"// #region 🧪 Objeto literal:\n",
-			"// #region 🧪 Valores literais:\n",
-			"// #region 🧪 Valores não literais:\n",
-			"// #region 🧪 Propriedade readonly:\n",
-			"// #region 🧪 Todas as propriedades readonly:\n",
-			"// #region 🧪 Nenhuma propriedade readonly:\n",
-			"// #region 🧪 Propriedade opcional:\n",
-			"// #region 🧪 Todas as propriedades opcionais:\n",
-			"// #region 🧪 Nenhuma propriedade opcional:\n",
-			"// #region 🧪 Chave simbólica:\n",
-			"// #region 🧪 Chave numérica:\n",
-			"// #region 🧪 Objetos aninhados:\n",
-			"// #region 🧪 Objeto vazio:\n",
-			"// #region 🧪 União de objetos:\n",
-			"// #region 🧪 Interseção de objetos:\n",
-			"// #region 🧪 Caso de array:\n",
-			"// #region 🧪 Caso de função:\n",
-			"// #region 🧪 Caso de Set<>:\n",
-			"// #region 🧪 Index signature Record<>:\n",
-			"// #region 🧪 Index signature explícita {[x]: any}:\n",
-			"// #region 🧪 Híbrido (propriedade nomeada + index signature):\n",
-			"// #region 🧪 Genérico <object>:\n",
-			"// #region 🧪 Caso de any:\n",
-			"// #region 🧪 Caso de never:\n",
-			"// #region 🧪 Caso de unknown:",
-		],
-		"description": "Template de teste para a categoria 'object'."
-	},
-
+	
 	// #endregion
 	"import type { THIS_FILE } from \"tysuit\"": {
 		"prefix": "#import-THIS_FILE",
@@ -189,5 +136,16 @@
 		"include": "*.d.ts",
 		"body": "// 7️⃣ $1:",
 	},
+
+	"`number`": {
+		"prefix": "``number",
+		"include": "*.d.ts",
+		"body": "`number`"
+	},
+	"`any`": {
+		"prefix": "``any",
+		"include": "*.d.ts",
+		"body": "`any`"
+	}
 	
 }
