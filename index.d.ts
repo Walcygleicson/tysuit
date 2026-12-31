@@ -66,7 +66,7 @@ export type { FirstParameter } from "./src/first-parameter";
 //______________________________________________________
 
 //#region guard:
-export type { IsAny, IsNever } from "./src/guard-basics";
+export type { IsAny, IsNever, IsEitherNever } from "./src/guard-basics";
 export type { IsEqual } from "./src/is-equal";
 export type { HasOptional } from "./src/has-optional";
 //#endregion
