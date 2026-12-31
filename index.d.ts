@@ -56,6 +56,7 @@ export type { OptionalKeysOf } from "./src/optional-keys-of";
 export type { ReadonlyKeysOf } from "./src/readonly-keys-of";
 // Guard:
 export type { IsOptionalKey } from "./src/is-optional-key";
+export type { IsRequiredKey } from "./src/is-required-key";
 //#endregion
 
 //_____________________________________________________
