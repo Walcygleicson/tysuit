@@ -8,10 +8,13 @@ export type { Digit } from "./src/digit";
 //___________________________________________________
 
 //#region string
+// Union:
 export type { Whitespace } from "./src/whitespace";
+export type { TypeofResult } from "./src/typeof-result";
+// Guard:
 export type { IsLowercase } from "./src/is-lowercase";
 export type { IsUppercase } from "./src/is-uppercase";
-export type { TypeofResult } from "./src/typeof-result";
+export type { IsStringLiteral } from "./src/is-string-literal";
 //#endregion
 
 //____________________________________________________
