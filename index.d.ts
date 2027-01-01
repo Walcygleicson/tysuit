@@ -1,6 +1,9 @@
 //#region number:
+// Basics:
 export type { Zero, Infinity, NegativeInfinity, PositiveInfinity } from "./src/number-basics";
+// Transform:
 export type { Absolute } from "./src/absolute";
+// Union:
 export type { Byte } from "./src/byte";
 export type { Digit } from "./src/digit";
 //#endregion
@@ -8,6 +11,8 @@ export type { Digit } from "./src/digit";
 //___________________________________________________
 
 //#region string
+// Basics:
+export type { IsKebabCase, IsSnakeCase, IsDotCase, IsScreamingSnakeCase} from "./src/is-case-type-basics";
 // Union:
 export type { Whitespace } from "./src/whitespace";
 export type { TypeofResult } from "./src/typeof-result";
@@ -54,6 +59,7 @@ export type { OmitOptional } from "./src/omit-optional";
 // Extract type:
 export type { ValueOf } from "./src/value-of";
 // Extract key:
+export type { KeyOfUnion } from "./src/key-of-union";
 export type { RequiredKeysOf } from "./src/required-keys-of";
 export type { OptionalKeysOf } from "./src/optional-keys-of";
 export type { ReadonlyKeysOf } from "./src/readonly-keys-of";
@@ -65,13 +71,16 @@ export type { IsRequiredKey } from "./src/is-required-key";
 //_____________________________________________________
 
 //#region function:
+// Basics:
 export type { AnyFunction, AsyncFunction, AsyncReturnType } from "./src/function-basics";
+// Extract:
 export type { FirstParameter } from "./src/first-parameter";
 //#endregion
 
 //______________________________________________________
 
 //#region guard:
+// Basics:
 export type { IsAny, IsNever, IsEitherNever } from "./src/guard-basics";
 export type { IsEqual } from "./src/is-equal";
 export type { HasOptional } from "./src/has-optional";
@@ -83,12 +92,12 @@ export type { HasOptional } from "./src/has-optional";
 export type { Difference } from "./src/difference";
 export type { ExcludeExactly } from "./src/exclude-exactly";
 export type { NonRecursive } from "./src/non-recursive";
-export type { IsExactMember } from "./src/is-exact-member";
 export type { UnionToIntersection } from "./src/union-to-intersection";
 export type { LastMember } from "./src/last-member";
 export type { UnionToTuple } from "./src/union-to-tuple";
 export type { UnionLength } from "./src/union-length";
-export type { KeyOfUnion } from "./src/key-of-union";
+// Guard
+export type { IsExactMember } from "./src/is-exact-member";
 //#endregion
 
 //_________________________________________________________
