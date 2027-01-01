@@ -1,62 +1,41 @@
-import type { IfAnyOrNever } from "../logic"
+import type { Whitespace } from "../whitespace";
 
-/**@private 🔒 internal-helper */
-type _StringWithSep<S extends string> = `${string}${S}${string}`
+/** @internal Representa uma string que contém determinado separador. */
+type _StringWithSep<S extends string> = `${string}${S}${string}`;
 
-/**
- * @private 🔒 internal-helper
- * 
- * ---
- * União de separadores de `case-type`.
- */
+/** @internal União dos separadores suportados. */
 type _Sep =
-  | '_' // snake_case
-  | '-' // kebab-case
-  | '.'; // dot.case
+  | "_"
+  | "-"
+  | ".";
 
 /**
- * @private 🔒 internal-helper
- * 
- * ---
- * Representa todas as formas inválidas de escrita de `case type` comparadas ao separador fornecido.
- * * A união cobre apenas o uso incorreto de separadores dado o separador correto para comparação.
- * * A união não cobre `camelCase` e `PascalCase`, nem lida com diferenciação entre letras maiúsculas e minúsculas.
- * 
- * ---
- * @template S Um separador para comparação.
- * @example
- * 
- * // Representa formas incorretas de se escrever uma string no formato kebab-case (separador "-"):
- * type A = _MolformedStringBy<"-"> // "string--string" | "string string" | "string_string" | "-string" | ...
+ * @internal Representa os padrões inválidos de escrita considerando o separador fornecido.
  */
 type _MalformedStringBy<S extends _Sep> =
-  _StringWithSep<
-    // A string não pode ter como separador:
-    `${S}${S}` // Dois separadores S em seguida.
-    | " " // Espaço
-    | Exclude<_Sep, S> // Outros separadores que não seja S.
+  | _StringWithSep<
+      | `${S}${S}` // Separadores consecutivos.
+      | Whitespace // Qualquer caractere de espaçamento.
+      | Exclude<_Sep, S> // Outros separadores.
     >
-  | `${S}${string}` // Conter o separador S no início.
-  | `${string}${S}`; // Conter o separador S no final.
+  | `${S}${string}` // Separador no início.
+  | `${string}${S}`; // Separador no final.
 
 /**
- * @private 🔒 internal-helper
- * 
- * ---
- * Testa se uma string está escrita corretamente em um dos formatos correspondente ao seu separador e retorna um literal booleano.
- * 
+ * @internal Valida o formato de uma string de acordo com seu separador e sua capitalização.
+ *
  * ---
  * @template S A string para análise.
- * @template Sep O separador de `case`.
- * @template Format "SCREAMING" valida caso onde a string deve estar inteiramente em maiúscula. "lower" (padrão) para caso onde a string deve estar inteiramente em minúscula.
- * 
- * @example
- * // Testa se o uso do separador "-" (kebab-case) está correto:
- * type A = _ValidateCaseFormatBy<"hello-world", "-"> // true
- * type B = _ValidateCaseFormatBy<"hello - world", "-"> // false
+ * @template Sep O separador do formato.
+ * @template Cap A capitalização esperada.
  */
-export type _ValidateCaseFormatBy<S extends string, Sep extends _Sep, Format extends "lower" | "SCREAMING" = "lower"> = IfAnyOrNever<S, false,
-  S extends (Format extends "SCREAMING"? Uppercase<_StringWithSep<Sep>> : Lowercase<_StringWithSep<Sep>>) 
-  ? S extends _MalformedStringBy<Sep> ? false : true
-  : false
->
+export type _ValidateCaseFormatBy<S extends string, Sep extends _Sep, Cap extends "lower" | "SCREAMING" = "lower"> = S extends unknown
+  // Strings não literais possuem formato indeterminado.
+  ? {} extends Record<S, never>
+    ? boolean
+    // Rejeita strings vazias e padrões malformados.
+    : S extends "" | _MalformedStringBy<Sep>
+      ? false
+      // Valida a capitalização.
+      : S extends (Cap extends "SCREAMING"? Uppercase<S> : Lowercase<S>)? true : false
+  : never;
