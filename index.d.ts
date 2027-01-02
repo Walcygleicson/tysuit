@@ -12,14 +12,16 @@ export type { Digit } from "./src/digit";
 
 //#region string
 // Basics:
-export type { IsKebabCase, IsSnakeCase, IsDotCase, IsScreamingSnakeCase} from "./src/is-case-type-basics";
+export type { IsKebabCase, IsSnakeCase, IsDotCase, IsScreamingSnakeCase } from "./src/is-case-type-basics";
+export type { Alphanumeric, AsciiPunctuation, DigitCharacter, Letter, LowercaseLetter, UppercaseLetter } from "./src/ascii-basics";
 // Union:
 export type { Whitespace } from "./src/whitespace";
 export type { TypeofResult } from "./src/typeof-result";
 // Guard:
+export type { IsStringLiteral } from "./src/is-string-literal";
 export type { IsLowercase } from "./src/is-lowercase";
 export type { IsUppercase } from "./src/is-uppercase";
-export type { IsStringLiteral } from "./src/is-string-literal";
+export type { IsCamelCase } from "./src/is-camel-case";
 //#endregion
 
 //____________________________________________________
