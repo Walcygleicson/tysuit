@@ -21,7 +21,7 @@ export type { TypeofResult } from "./src/typeof-result";
 export type { IsStringLiteral } from "./src/is-string-literal";
 export type { IsLowercase } from "./src/is-lowercase";
 export type { IsUppercase } from "./src/is-uppercase";
-export type { IsCamelCase } from "./src/is-camel-case";
+export type { IsCamelCase } from "./src/is-camel-case"; 
 //#endregion
 
 //____________________________________________________
